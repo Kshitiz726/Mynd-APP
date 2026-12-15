@@ -16,7 +16,8 @@ import 'puter_service.dart';
 /// speech-to-text is not dependable. The bridge WebView already records audio
 /// (a secure localhost context with the mic granted), so we reuse it purely as
 /// a recorder and send the bytes to Groq's Whisper endpoint, which transcribes
-/// on an emulator and a phone alike. Puter still speaks the reply back.
+/// on an emulator and a phone alike. The reply is spoken by the device's own
+/// synthesizer, so no third party is involved in the voice loop beyond Groq.
 ///
 /// One shared instance so the mic is never opened twice at once.
 class SpeechService {

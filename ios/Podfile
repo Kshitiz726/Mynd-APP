@@ -46,13 +46,35 @@ post_install do |installer|
       # ships inside is the kind of mismatch that only shows up at upload.
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
 
-      # Compiler flags that expose which iOS permissions the plugins may use.
-      # permission_handler / plugins read these; harmless if unused.
-      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+      # permission_handler compiles a strategy per permission unless told not
+      # to, and its podspec turns every one on. With `||=` this list never
+      # applied, so the location strategy, CLLocationManager and all, shipped
+      # in build 27 and Apple asked for location purpose strings for an app
+      # that never asks for location (ITMS-90683). Assigned, not defaulted,
+      # and everything the app does not use is off. The app asks
+      # permission_handler for the microphone only; camera and photos are
+      # left on because the picker shares the strings.
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = [
         '$(inherited)',
         'PERMISSION_MICROPHONE=1',
         'PERMISSION_CAMERA=1',
         'PERMISSION_PHOTOS=1',
+        'PERMISSION_PHOTOS_ADD_ONLY=0',
+        'PERMISSION_LOCATION=0',
+        'PERMISSION_LOCATION_ALWAYS=0',
+        'PERMISSION_LOCATION_WHENINUSE=0',
+        'PERMISSION_EVENTS=0',
+        'PERMISSION_EVENTS_FULL_ACCESS=0',
+        'PERMISSION_REMINDERS=0',
+        'PERMISSION_CONTACTS=0',
+        'PERMISSION_SPEECH_RECOGNIZER=0',
+        'PERMISSION_NOTIFICATIONS=0',
+        'PERMISSION_MEDIA_LIBRARY=0',
+        'PERMISSION_SENSORS=0',
+        'PERMISSION_BLUETOOTH=0',
+        'PERMISSION_APP_TRACKING_TRANSPARENCY=0',
+        'PERMISSION_CRITICAL_ALERTS=0',
+        'PERMISSION_ASSISTANT=0',
       ]
     end
   end

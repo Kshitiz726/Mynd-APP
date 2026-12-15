@@ -5,7 +5,7 @@
 <title>OurMynd — App Store Review Guidelines Compliance Checklist</title>
 <style>
   @page { size: A4; margin: 14mm 12mm 16mm 12mm;
-    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026 · rev 3"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026 · rev 4"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #666; } }
   * { box-sizing: border-box; }
   body { font: 9.4pt/1.38 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
@@ -47,12 +47,12 @@
   <p class="small">Standard form. Every numbered rule in the current App Review Guidelines, assessed against the build about to be submitted. Status is evidence-based: PASS means verified in code, configuration or App Store Connect; ACTION means it must be fixed before resubmission; NOTE is a residual risk that does not block; VERIFY is a point this audit could not confirm from the repository.</p>
   <table>
     <tr><td class="k">Application</td><td><b>OurMynd</b> — <code>com.ourmynd.app</code> · Apple ID 6802791162</td></tr>
-    <tr><td class="k">Version under review</td><td>1.0, build <b>27</b> (uploaded 15 Dec 2026; replaces build 26 of the same day and build 25, rejected 10 Dec 2026)</td></tr>
+    <tr><td class="k">Version under review</td><td>1.0, build <b>28</b> (uploaded 15 Dec 2026; replaces builds 26 and 27 of the same day and build 25, rejected 10 Dec 2026)</td></tr>
     <tr><td class="k">Submitting entity</td><td>The Social Globe Ltd (England &amp; Wales, no. 13923693)</td></tr>
     <tr><td class="k">Category</td><td>Productivity (primary) · Health &amp; Fitness (secondary)</td></tr>
     <tr><td class="k">Monetisation</td><td>Auto-renewable subscriptions via StoreKit: <code>com.ourmynd.app.pro.monthly</code> £9.99 · <code>com.ourmynd.app.pro.yearly</code> £99.99 · group “OurMynd Premium”</td></tr>
     <tr><td class="k">Device family</td><td>iPhone only (<code>TARGETED_DEVICE_FAMILY = 1</code>); runs on iPad in compatibility mode</td></tr>
-    <tr><td class="k">Audit date</td><td>15 December 2026 (rev 3: legal URLs re-verified; dormant code, location permission and provider picker removed in build 27)</td></tr>
+    <tr><td class="k">Audit date</td><td>15 December 2026 (rev 4: legal URLs re-verified; dormant code, location permission and provider picker removed; speech moved on device; CoreLocation symbols stripped, build 28)</td></tr>
     <tr><td class="k">Guideline revision</td><td>App Review Guidelines as published at audit date (sections 1–5, Before/After You Submit)</td></tr>
     <tr><td class="k">Prior rejections</td><td>2 Nov 2026 — 5.1.1(i)/5.1.2(i) AI data sharing · 25 Nov 2026 — Terms of Use link in metadata · 10 Dec 2026 — 5.1.1(iv) consent button wording, 5.1.2(i) tracking label without ATT</td></tr>
   </table>
@@ -71,13 +71,13 @@
   <ol>
     <li><b>Restore ourmynd.com — DONE.</b> Site was <code>402 DEPLOYMENT_DISABLED</code> at 12:25 UTC; redeployed by the developer and re-checked 15 Dec 16:19 UTC: <code>/privacy</code> (27.6 KB), <code>/terms</code> (26.4 KB), <code>/support</code> (12.6 KB) and the root all return 200 with full page content. Re-check once more immediately before pressing Submit.</li>
     <li><b>Correct App Privacy labels</b> in App Store Connect: Email Address → <i>Used for Tracking: No</i> (every data type must say No); add Purchase History (linked, not tracking, App Functionality) to match the manifest. Owner: Account Holder/Admin. Blocks 5.1.2(i).</li>
-    <li><b>Rebuild the submission:</b> submission <code>c71a54d3</code> cancelled and build 27 attached to version 1.0 (done 15 Dec). Remaining: re-add both subscriptions to the draft in App Store Connect (API cannot), confirm four items (version, group, monthly, yearly), submit.</li>
+    <li><b>Rebuild the submission:</b> submission <code>c71a54d3</code> cancelled and build 28 attached to version 1.0 (done 15 Dec). Remaining: re-add both subscriptions to the draft in App Store Connect (API cannot), confirm four items (version, group, monthly, yearly), submit.</li>
   </ol>
 </div>
 
 <h2>Before You Submit</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
-<tr><td class="id">BYS-1</td><td class="rule">Tested for crashes and bugs on device</td><td class="st PASS">PASS</td><td>523 automated tests green; <code>flutter analyze</code> 0 errors/0 warnings; sandbox purchase completed end to end on TestFlight build 25; build 27 removes dormant code, the location permission and the model picker, with the suite green after each change.</td></tr>
+<tr><td class="id">BYS-1</td><td class="rule">Tested for crashes and bugs on device</td><td class="st PASS">PASS</td><td>523 automated tests green; <code>flutter analyze</code> 0 errors/0 warnings; sandbox purchase completed end to end on TestFlight build 25; build 28 removes dormant code, the location permission and the model picker, moves speech on device, with the suite green after each change.</td></tr>
 <tr><td class="id">BYS-2</td><td class="rule">All app information and metadata complete and accurate</td><td class="st PASS">PASS</td><td>Description, keywords, subtitle, screenshots audited clean (metadata-audit 0 findings). Privacy, Terms and Support URLs verified 200 on 15 Dec 16:19 UTC after the Vercel redeploy.</td></tr>
 <tr><td class="id">BYS-3</td><td class="rule">Contact information up to date</td><td class="st PASS">PASS</td><td>App Review contact: name, phone in international format (+44…), email — all set.</td></tr>
 <tr><td class="id">BYS-4</td><td class="rule">Full access for App Review (demo account or demo mode)</td><td class="st PASS">PASS</td><td>“Continue as guest” creates a complete account in one tap; <code>demoAccountRequired = false</code>; notes section 1 explains.</td></tr>
@@ -96,7 +96,7 @@
 <tr><td class="id">1.1.5</td><td class="rule">No inflammatory religious commentary</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">1.1.6</td><td class="rule">No false information or trick/joke functionality</td><td class="st PASS">PASS</td><td>No fake data or prank features; motivation line is labelled as such.</td></tr>
 <tr><td class="id">1.1.7</td><td class="rule">No profiting from current tragedies</td><td class="st NA">N/A</td><td>None.</td></tr>
-<tr><td class="id">1.2</td><td class="rule">User-generated content: filter, report, block, published contact</td><td class="st NOTE">NOTE</td><td><b>Report</b>: “Report or block” on pairing (before the room) and by long-press in the room. <b>Block</b>: enforced server-side; Blocked accounts list with unblock. <b>Contact</b>: support@ourmynd.com in app and terms (support URL verified 200). <b>Filtering</b>: rooms carry no text or audio channel (no voice code exists in the build since 27), so nothing is posted to filter. Residual: anonymous pairing resembles “random chat”; mitigated by no chat/voice, report-before-entry, and random display names.</td></tr>
+<tr><td class="id">1.2</td><td class="rule">User-generated content: filter, report, block, published contact</td><td class="st NOTE">NOTE</td><td><b>Report</b>: “Report or block” on pairing (before the room) and by long-press in the room. <b>Block</b>: enforced server-side; Blocked accounts list with unblock. <b>Contact</b>: support@ourmynd.com in app and terms (support URL verified 200). <b>Filtering</b>: rooms carry no text or audio channel (no voice code exists in the build since 28), so nothing is posted to filter. Residual: anonymous pairing resembles “random chat”; mitigated by no chat/voice, report-before-entry, and random display names.</td></tr>
 <tr><td class="id">1.2.1</td><td class="rule">Creator content moderation and age restriction</td><td class="st NA">N/A</td><td>No creator platform.</td></tr>
 <tr><td class="id">1.3</td><td class="rule">Kids Category requirements</td><td class="st NA">N/A</td><td>Not in Kids Category; terms set 16+.</td></tr>
 <tr><td class="id">1.4</td><td class="rule">No risk of physical harm</td><td class="st PASS">PASS</td><td>Planning/coaching tool; no medical measurements or instructions.</td></tr>
@@ -112,7 +112,7 @@
 
 <h2>2. Performance</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
-<tr><td class="id">2.1(a)</td><td class="rule">App completeness: final build, functional URLs, no placeholders, demo access</td><td class="st PASS">PASS</td><td>Final build 27, no placeholder content, guest access. Privacy, Terms and Support URLs all 200 (verified 15 Dec 16:19 UTC).</td></tr>
+<tr><td class="id">2.1(a)</td><td class="rule">App completeness: final build, functional URLs, no placeholders, demo access</td><td class="st PASS">PASS</td><td>Final build 28, no placeholder content, guest access. Privacy, Terms and Support URLs all 200 (verified 15 Dec 16:19 UTC).</td></tr>
 <tr><td class="id">2.1(b)</td><td class="rule">IAPs complete, visible and functional for the reviewer</td><td class="st PASS">PASS</td><td>Both subscriptions READY_TO_SUBMIT with prices, localisations, review screenshots; purchase verified end to end in sandbox; path in notes section 3.</td></tr>
 <tr><td class="id">2.2</td><td class="rule">Betas on TestFlight, not the App Store</td><td class="st PASS">PASS</td><td>TestFlight used for internal testers; store build is final.</td></tr>
 <tr><td class="id">2.3</td><td class="rule">Accurate metadata reflecting the core experience</td><td class="st PASS">PASS</td><td>Description corrected (no “shared soundtrack”); screenshots recaptured from current build; paywall copy matches.</td></tr>
@@ -151,7 +151,7 @@
 <tr><td class="id">2.5.16</td><td class="rule">Widgets, extensions, notifications related to the app</td><td class="st PASS">PASS</td><td>Notifications are reminders the user set; no widgets/extensions.</td></tr>
 <tr><td class="id">2.5.17</td><td class="rule">Matter framework</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">2.5.18</td><td class="rule">Advertising placement and reporting</td><td class="st NA">N/A</td><td>No advertising.</td></tr>
-<tr><td class="id">2.5.19</td><td class="rule">No hidden, dormant or undocumented features</td><td class="st PASS">PASS</td><td><b>Fixed in build 27.</b> The LiveKit voice chain, community feed, direct and group messaging, and the notifications screen were deleted, not hidden: the dependency is gone from the binary and no search result or route leads to a parked tab. Focus rooms keep presence, timer, music and report/block, which they always had.</td></tr>
+<tr><td class="id">2.5.19</td><td class="rule">No hidden, dormant or undocumented features</td><td class="st PASS">PASS</td><td><b>Fixed in build 28.</b> The LiveKit voice chain, community feed, direct and group messaging, and the notifications screen were deleted, not hidden: the dependency is gone from the binary and no search result or route leads to a parked tab. Focus rooms keep presence, timer, music and report/block, which they always had.</td></tr>
 </tbody></table>
 
 <h2>3. Business</h2>
@@ -182,7 +182,7 @@
 <tr><td class="id">4.5.4</td><td class="rule">Push notifications optional; not for marketing without opt-in</td><td class="st PASS">PASS</td><td>Primer offers “Not now”; app works without; notifications are only reminders the user set.</td></tr>
 <tr><td class="id">4.5.5</td><td class="rule">Game Center Player IDs</td><td class="st NA">N/A</td><td>Not used.</td></tr>
 <tr><td class="id">4.5.6</td><td class="rule">Apple emoji only via Unicode</td><td class="st PASS">PASS</td><td>No embedded emoji assets; none in metadata.</td></tr>
-<tr><td class="id">4.7</td><td class="rule">Mini apps, chatbots, plug-ins: privacy, moderation, 3.1, age identification</td><td class="st PASS">PASS</td><td><b>Fixed in build 27.</b> The “bring your own AI” provider picker (Claude or Gemini through a Puter account) was removed with its sign-in screen, backends and router. The coach talks only to our own server (Groq), named on the consent screen. Puter.js remains solely as a microphone-capture and text-to-speech bridge: no account, no chat, no payment, no third-party software offering its own features.</td></tr>
+<tr><td class="id">4.7</td><td class="rule">Mini apps, chatbots, plug-ins: privacy, moderation, 3.1, age identification</td><td class="st PASS">PASS</td><td><b>Fixed in build 28.</b> The “bring your own AI” provider picker (Claude or Gemini through a Puter account) was removed with its sign-in screen, backends and router, and Puter.js is no longer loaded at all: an unauthenticated text-to-speech call opened Puter’s sign-in window, which would have put a third-party account prompt in front of the voice coach. Replies are now spoken by iOS on device. The one WebView left is a local microphone recorder page from the app’s own assets with no remote content. The coach talks only to our own server (Groq), named on the consent screen.</td></tr>
 <tr><td class="id">4.8</td><td class="rule">Third-party login paired with a privacy-preserving option</td><td class="st PASS">PASS</td><td>Google Sign-In is paired with Sign in with Apple; guest needs neither.</td></tr>
 <tr><td class="id">4.9</td><td class="rule">Apple Pay disclosure</td><td class="st NA">N/A</td><td>Not used.</td></tr>
 <tr><td class="id">4.10</td><td class="rule">No monetising built-in capabilities</td><td class="st NA">N/A</td><td>Pro unlocks app features only.</td></tr>
@@ -192,7 +192,7 @@
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
 <tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st PASS">PASS</td><td>In-app links on login, paywall and Health data screen. Policy text names mood/energy, third-party AI processing, retention and deletion. Hosted at https://ourmynd.com/privacy → 200 (27.6 KB, verified 15 Dec 16:19 UTC).</td></tr>
 <tr><td class="id">5.1.1(ii)</td><td class="rule">Consent for data collection; easy withdrawal; clear purpose strings</td><td class="st PASS">PASS</td><td>Consent screens before coach, dictation and calendar; withdraw in Profile → Health data; purpose strings present for calendar, camera, location, microphone, photos, speech.</td></tr>
-<tr><td class="id">5.1.1(iii)</td><td class="rule">Data minimisation</td><td class="st PASS">PASS</td><td><b>Fixed in build 27.</b> No location API in the build: the geolocator dependency and both <code>NSLocation*UsageDescription</code> strings were removed, since nothing had asked for a location since the local-news frame went. Camera, microphone and photo library strings now state the single use of each. Mail is read over IMAP on device; files and photos come through system pickers.</td></tr>
+<tr><td class="id">5.1.1(iii)</td><td class="rule">Data minimisation</td><td class="st PASS">PASS</td><td><b>Fixed in build 28.</b> No location API in the build: the geolocator dependency and both <code>NSLocation*UsageDescription</code> strings were removed, since nothing had asked for a location since the local-news frame went. Build 27 drew ITMS-90683 because permission_handler still compiled its location strategy; the Podfile now assigns the permission macros explicitly with location off, and the archive is checked for CoreLocation symbols before upload. Camera, microphone and photo library strings state the single use of each. Mail is read over IMAP on device; files and photos come through system pickers.</td></tr>
 <tr><td class="id">5.1.1(iv)</td><td class="rule">Respect permission settings; no manipulation into consent</td><td class="st PASS">PASS</td><td><b>Fixed in build 26.</b> All six pre-permission screens (health ×2, coach, notifications, microphone, calendar) use “Continue” / “Not now”; no HealthKit is used.</td></tr>
 <tr><td class="id">5.1.1(v)</td><td class="rule">Use without login where possible; in-app account deletion</td><td class="st PASS">PASS</td><td>Guest access; Profile → Account and your data → delete, verified against production (token invalid immediately after).</td></tr>
 <tr><td class="id">5.1.1(vi)</td><td class="rule">No surreptitious password discovery</td><td class="st PASS">PASS</td><td>None.</td></tr>

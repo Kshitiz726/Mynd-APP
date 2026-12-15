@@ -4,16 +4,15 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import '../core/services/puter_service.dart';
 import '../core/utils/test_mode.dart';
 
-/// Invisible, app-lifetime WebView that hosts Puter.js for [PuterService].
+/// Invisible, app-lifetime WebView that hosts the local recorder page for
+/// [PuterService].
 ///
-/// Mounted once (in `main.dart`'s MaterialApp builder) so the JS bridge stays
-/// alive across all routes. Kept 1×1 and off-screen. It does mic capture and
-/// text to speech, nothing else: there is no Puter account, chat or model
-/// picker in the app any more.
+/// Mounted once (in `main.dart`'s MaterialApp builder) so the bridge stays
+/// alive across all routes. Kept 1×1 and off-screen. It records the mic and
+/// nothing else: the page is served from the app's own assets, loads no
+/// remote script, and has no way to open a window.
 class PuterHost extends StatefulWidget {
-  const PuterHost({super.key, required this.navigatorKey});
-
-  final GlobalKey<NavigatorState> navigatorKey;
+  const PuterHost({super.key});
 
   @override
   State<PuterHost> createState() => _PuterHostState();
@@ -22,9 +21,7 @@ class PuterHost extends StatefulWidget {
 class _PuterHostState extends State<PuterHost> {
   static final _settings = InAppWebViewSettings(
     javaScriptEnabled: true,
-    javaScriptCanOpenWindowsAutomatically: true,
-    supportMultipleWindows: true,
-    // Let puter.ai.txt2speech() autoplay + getUserMedia() capture the mic.
+    // Let getUserMedia() capture the mic without a tap inside the page.
     mediaPlaybackRequiresUserGesture: false,
     allowsInlineMediaPlayback: true,
     iframeAllow: 'microphone; camera; autoplay',
@@ -96,59 +93,7 @@ class _PuterHostState extends State<PuterHost> {
                   action: PermissionResponseAction.GRANT,
                 ),
                 onConsoleMessage: (_, msg) => debugPrint('[puter:js] ${msg.message}'),
-                onCreateWindow: _openAuthPopup,
               ),
-      ),
-    );
-  }
-
-  /// If the page ever tries to open a window, show it rather than swallow it.
-  /// Returns `true` SYNCHRONOUSLY so the native WebView doesn't stall waiting on
-  /// the dialog lifecycle (awaiting the push froze the bridge on Windows).
-  ///
-  /// Nothing in the app asks for this any more: the bridge only records the
-  /// mic and plays speech. It is kept so that, should Puter.js ever demand a
-  /// sign-in for text to speech, the failure is visible on screen and gets
-  /// reported, instead of a silent reply that never plays.
-  Future<bool> _openAuthPopup(
-    InAppWebViewController controller,
-    CreateWindowAction action,
-  ) async {
-    debugPrint('[puter] onCreateWindow → opening sign-in popup (windowId=${action.windowId})');
-    final nav = widget.navigatorKey.currentState;
-    if (nav == null) return false;
-    // Fire-and-forget: schedule the popup, return immediately.
-    nav.push(MaterialPageRoute(
-      builder: (ctx) => _AuthPopup(windowId: action.windowId, settings: _settings, env: _env),
-      fullscreenDialog: true,
-    ));
-    return true;
-  }
-}
-
-class _AuthPopup extends StatelessWidget {
-  const _AuthPopup({required this.windowId, required this.settings, this.env});
-
-  final int windowId;
-  final InAppWebViewSettings settings;
-  final WebViewEnvironment? env;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Sign in to Puter'),
-        leading: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: () => Navigator.of(context).maybePop(),
-        ),
-      ),
-      body: InAppWebView(
-        webViewEnvironment: env,
-        windowId: windowId,
-        initialSettings: settings,
-        onCloseWindow: (_) => Navigator.of(context).maybePop(),
-        onConsoleMessage: (_, msg) => debugPrint('[puter:auth] ${msg.message}'),
       ),
     );
   }

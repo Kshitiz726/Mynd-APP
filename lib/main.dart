@@ -51,8 +51,8 @@ import 'core/services/soul_service.dart';
 import 'core/services/mail_watch.dart';
 import 'core/services/server_directory.dart';
 
-/// Root navigator key - lets the app-wide [PuterHost] present a window the
-/// bridge page opens, over whatever screen is showing.
+/// Root navigator key - for services that have to push a route without a
+/// BuildContext of their own (alarms, the coach's deep links).
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Demo mode - enable with `--dart-define=OURMYND_DEMO=true`.
@@ -481,7 +481,7 @@ class OurMyndApp extends StatelessWidget {
                   child: ColoredBox(color: context.omColors.bg),
                 ),
                 if (child != null) Positioned.fill(child: child),
-                PuterHost(navigatorKey: rootNavigatorKey),
+                const PuterHost(),
               ],
             ),
           );

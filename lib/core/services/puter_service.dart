@@ -5,23 +5,28 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 
 /// Voice-session lifecycle, surfaced to the talk UI for its orb animation.
 enum PuterVoiceState { idle, listening, transcribing, thinking, speaking }
 
-/// Bridges the native app to **Puter.js** (a browser-only library) by hosting
-/// it inside an embedded WebView and shuttling calls across a JS bridge.
+/// Voice plumbing for the coach: a local recorder page in a WebView, and the
+/// device's own speech synthesizer.
 ///
-/// The [PuterHost] widget owns the actual `InAppWebView`; it hands us the
-/// controller via [attachController] and signals JS readiness.
+/// The name is historical. This used to host Puter.js for chat, a model
+/// picker and text to speech; all three are gone. Puter.js is no longer
+/// loaded at all: an unauthenticated `txt2speech` call opens Puter's sign-in
+/// window, which would have put a third-party account prompt in front of the
+/// voice coach the first time a reviewer used it (Guideline 4.7, 5.1.1).
+/// Replies are spoken by iOS (`AVSpeechSynthesizer` via flutter_tts), on
+/// device, with no account and no network.
 ///
-/// Two jobs only: capture the microphone (a secure localhost context where
-/// getUserMedia works on every platform the app runs on) and read a reply
-/// aloud with `puter.ai.txt2speech`. The chat, model picker and Puter
-/// sign-in that used to live here are gone. A turn to the coach goes through
-/// our own server to Groq and nowhere else, so there is no second account
-/// to sign in to and no model to choose, and App Review Guideline 4.7 has
-/// nothing to look at.
+/// What is left of the WebView is a page served from the app's own assets
+/// over loopback that records the microphone with `MediaRecorder` (a secure
+/// context where getUserMedia works on every platform the app runs on) and
+/// hands the bytes back; Dart sends them to Groq Whisper. The [PuterHost]
+/// widget owns the `InAppWebView`, hands us the controller via
+/// [attachController] and signals readiness.
 class PuterService {
   PuterService._();
   static final PuterService instance = PuterService._();
@@ -104,6 +109,10 @@ class PuterService {
   Stream<PuterVoiceState> get voiceState => _voiceState.stream;
   PuterVoiceState _state = PuterVoiceState.idle;
   PuterVoiceState get state => _state;
+
+  // Speech output. Created on first use so nothing touches a platform channel
+  // under `flutter test`, where there is no plugin to answer.
+  FlutterTts? _tts;
   Completer<void>? _spoken;
 
   // Mic capture: the bridge records audio and hands the base64 clip back here;
@@ -174,13 +183,6 @@ class PuterService {
           callback: (args) {
             final lvl = ((args.first as Map)['level'] ?? 0) as num;
             if (!_levelCtrl.isClosed) _levelCtrl.add(lvl.toDouble());
-          })
-      ..addJavaScriptHandler(
-          handlerName: 'onSpoken',
-          callback: (_) {
-            _emitState(PuterVoiceState.idle);
-            _spoken?.complete();
-            _spoken = null;
           });
   }
 
@@ -193,8 +195,6 @@ class PuterService {
     await ready;
     await _controller?.evaluateJavascript(source: js);
   }
-
-  String _encStr(String s) => base64.encode(utf8.encode(s));
 
   // ───────────────────────────── Voice API ─────────────────────────────────────
 
@@ -242,17 +242,64 @@ class PuterService {
     _eval('window.omRecCancel();');
   }
 
-  /// Speaks [text] aloud; resolves when playback ends.
-  Future<void> speak(String text) {
-    _spoken = Completer<void>();
-    _eval("window.omSpeak('${_encStr(text)}');");
-    return _spoken!.future.timeout(const Duration(seconds: 90), onTimeout: () {
+  Future<FlutterTts> _speech() async {
+    final existing = _tts;
+    if (existing != null) return existing;
+    final tts = FlutterTts();
+    // Playback category so the reply is audible with the ring switch on
+    // silent, the way a voice call is; ducking rather than stopping whatever
+    // else is playing, since the focus music may be on.
+    await tts.setSharedInstance(true);
+    await tts.setIosAudioCategory(
+      IosTextToSpeechAudioCategory.playback,
+      [IosTextToSpeechAudioCategoryOptions.duckOthers],
+    );
+    await tts.setLanguage('en-US');
+    await tts.setSpeechRate(0.5);
+    void done() {
+      _emitState(PuterVoiceState.idle);
+      final c = _spoken;
+      _spoken = null;
+      if (c != null && !c.isCompleted) c.complete();
+    }
+    tts.setCompletionHandler(done);
+    tts.setCancelHandler(done);
+    tts.setErrorHandler((msg) {
+      debugPrint('[voice] speech failed: $msg');
+      done();
+    });
+    _tts = tts;
+    return tts;
+  }
+
+  /// Speaks [text] aloud on the device; resolves when playback ends.
+  Future<void> speak(String text) async {
+    final c = Completer<void>();
+    _spoken = c;
+    _emitState(PuterVoiceState.speaking);
+    try {
+      final tts = await _speech();
+      await tts.speak(text);
+    } catch (e) {
+      debugPrint('[voice] speak failed: $e');
+      _emitState(PuterVoiceState.idle);
+      if (!c.isCompleted) c.complete();
+      _spoken = null;
+      return;
+    }
+    return c.future.timeout(const Duration(seconds: 90), onTimeout: () {
       _spoken = null;
       _emitState(PuterVoiceState.idle);
     });
   }
 
-  void stopSpeaking() => _eval('window.omStopSpeak();');
+  void stopSpeaking() {
+    final c = _spoken;
+    _spoken = null;
+    if (c != null && !c.isCompleted) c.complete();
+    _emitState(PuterVoiceState.idle);
+    unawaited(_tts?.stop());
+  }
 
   void resetVoice() => _emitState(PuterVoiceState.idle);
 }

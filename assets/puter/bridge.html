@@ -1,18 +1,15 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="https://js.puter.com/v2/"></script></head>
+</head>
 <body><script>
 function flh(name, data){ try { window.flutter_inappwebview.callHandler(name, data); } catch(e){} }
-function b64json(b64){ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c=>c.charCodeAt(0)))); }
-function b64str(b64){ return new TextDecoder().decode(Uint8Array.from(atob(b64), c=>c.charCodeAt(0))); }
 
 window.addEventListener('load', function(){
-  try { puter.quiet = true; } catch(e){}
   flh('onReady', { ok: true });
 });
 
 // ── Voice capture: record the mic → hand raw audio to Dart ──
-// Dart transcribes it with Groq Whisper. Puter has no dependable speech2txt and
+// Dart transcribes it with Groq Whisper. This page loads no remote script;
 // on-device recognisers are absent on emulators, so we capture here (a secure
 // localhost context, mic granted) and let Groq turn the clip into text.
 var __rec = null, __chunks = [], __stream = null;
@@ -100,23 +97,4 @@ window.omRecCancel = function(){
   try { if (__stream) __stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
 };
 
-// ── Voice: text → speech ──
-var __audio = null;
-window.omSpeak = async function(b64){
-  try {
-    const text = b64str(b64);
-    flh('onVoiceState', { state: 'speaking' });
-    // Neural voice sounds like a person; the default engine is the robotic one.
-    // Fall back to the default if this build of Puter rejects the options.
-    try {
-      __audio = await puter.ai.txt2speech(text, { voice: 'Joanna', engine: 'neural', language: 'en-US' });
-    } catch(e){
-      __audio = await puter.ai.txt2speech(text);
-    }
-    __audio.onended = function(){ flh('onSpoken', { ok: true }); };
-    __audio.onerror = function(){ flh('onSpoken', { ok: false }); };
-    __audio.play();
-  } catch(e){ flh('onError', { id: -1, error: 'tts: ' + String(e && (e.message || e)) }); flh('onSpoken', { ok: false }); }
-};
-window.omStopSpeak = function(){ try { if (__audio){ __audio.pause(); __audio.currentTime = 0; } } catch(e){} };
 </script></body></html>
