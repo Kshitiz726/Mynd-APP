@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OurMynd · Open Actions · Solution Plan and Before/After · 15 Dec 2026</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm;
+    @bottom-left { content: "OurMynd · Open actions, solution plan, before/after · 15 Dec 2026 · rev 1"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #666; } }
+  body { font: 10.5pt/1.45 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 2px solid #111; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; page-break-after: avoid; }
+  p { margin: 4px 0 8px; }
+  .lead { color: #444; font-size: 9.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; page-break-inside: auto; }
+  th, td { border: 1px solid #bbb; padding: 5px 7px; text-align: left; vertical-align: top; font-size: 9.5pt; }
+  th { background: #eee; }
+  tr { page-break-inside: avoid; }
+  td.k { width: 150px; color: #555; }
+  code { font: 9pt Menlo, Consolas, monospace; background: #f3f3f3; padding: 0 3px; }
+  pre { font: 8.5pt/1.35 Menlo, Consolas, monospace; background: #f6f6f6; border: 1px solid #ddd; padding: 8px; white-space: pre-wrap; margin: 6px 0 10px; }
+  .st { font-weight: bold; text-align: center; white-space: nowrap; }
+  .RESOLVED { background: #e3f3e3; color: #1b5e20; }
+  .OPEN { background: #fde3e3; color: #b71c1c; }
+  .PARTIAL { background: #fff3d6; color: #8a5a00; }
+  .box { border: 1px solid #bbb; border-left: 5px solid #888; padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; }
+  .box.red { border-left-color: #c62828; background: #fff6f6; }
+  .box.green { border-left-color: #2e7d32; background: #f4fbf4; }
+  .box.amber { border-left-color: #ef8f00; background: #fffaf0; }
+  .before { background: #fff1f1; } .after { background: #effaf0; }
+  ol li, ul li { margin: 3px 0; }
+  .action { page-break-before: always; }
+  .small { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Open Actions: Solution Plan and Before / After</h1>
+<p class="lead">OurMynd 1.0 (build 26) · Apple ID 6802791162 · prepared 15 December 2026, 16:30 UTC · source: App Store Review Guidelines Compliance Checklist, rev 2 (same date).</p>
+
+<table>
+  <tr><td class="k">What counts as “red”</td><td>Every item in the checklist's red <i>Open actions before resubmission</i> box, plus every rule row marked <b>ACTION</b>. The one ACTION row (5.1.2(i)) is the same item as open action 2, so there are <b>three distinct actions</b>.</td></tr>
+  <tr><td class="k">Why they are red</td><td>Each one, left as it was, is a guaranteed rejection or makes submission impossible. None is a judgement call.</td></tr>
+  <tr><td class="k">Status key</td><td><span class="st RESOLVED">RESOLVED</span> fixed and verified &nbsp; <span class="st PARTIAL">PARTIAL</span> developer side done, one step left &nbsp; <span class="st OPEN">OPEN</span> waits on the Account Holder in App Store Connect</td></tr>
+</table>
+
+<h2>Summary</h2>
+<table>
+<thead><tr><th>#</th><th>Action</th><th>Guidelines it blocks</th><th>Owner</th><th>Status</th><th>What is left</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>Restore ourmynd.com so Privacy, Terms and Support URLs resolve</td><td>1.5 · 2.1(a) · 5.1.1(i) · repeat of 25 Nov rejection</td><td>Developer (Vercel)</td><td class="st RESOLVED">RESOLVED</td><td>Nothing. Re-checked automatically as a gate at submit time.</td></tr>
+<tr><td>A2</td><td>Correct the App Privacy labels: no data type “used for tracking”, add Purchase History</td><td>5.1.2(i) · cause of 10 Dec rejection</td><td>Account Holder / Admin (App Store Connect)</td><td class="st OPEN">OPEN</td><td>Five clicks in App Store Connect, described in A2 step 3. App side is done.</td></tr>
+<tr><td>A3</td><td>Rebuild the review submission around build 26 with both subscriptions</td><td>Process; without it nothing can be submitted</td><td>Shared</td><td class="st PARTIAL">PARTIAL</td><td>Add the two subscriptions to the draft in App Store Connect, then say “submit”.</td></tr>
+</tbody></table>
+
+<div class="box amber"><b>Order matters.</b> A2 before A3. If the subscriptions are added to the draft and submitted while Email is still marked as tracking, the result is the 10 Dec rejection again, word for word.</div>
+
+<!-- ============================================================ -->
+<h2 class="action">A1 · Restore ourmynd.com <span class="st RESOLVED">RESOLVED</span></h2>
+
+<h3>Why it was red</h3>
+<p>Every path on <code>ourmynd.com</code> answered <code>402 DEPLOYMENT_DISABLED</code> (checked 15 Dec 12:25 UTC). The Privacy Policy URL, the Terms of Use link in the description and the Support URL all point there. Guideline 5.1.1(i) requires a working privacy policy link in the metadata, 1.5 requires a working Support URL, 2.1(a) rejects dead links, and the 25 Nov rejection was specifically about the Terms link. A reviewer opens these links first.</p>
+
+<h3>Root cause</h3>
+<p>Not code. Vercel disabled the deployment at the project level. <code>DEPLOYMENT_DISABLED</code> is Vercel's billing or usage-cap state (a manual pause is a different error, <code>DEPLOYMENT_PAUSED</code> 503). The site had been 200 on 27 Nov, so nothing in the repo changed.</p>
+
+<h3>Solution plan</h3>
+<ol>
+  <li>Confirm the cause in the Vercel dashboard for the project (Settings → Billing, or the usage banner).</li>
+  <li>Clear the hold (settle the invoice or lift the Hobby usage cap), then redeploy.</li>
+  <li>Verify from outside the dashboard with plain HTTP requests, not from a logged-in browser that may serve a cached copy.</li>
+  <li>Make the check a hard gate: the submission script refuses to submit unless all three URLs return 200.</li>
+  <li>Record the failure mode so it is checked before every future submission.</li>
+</ol>
+
+<h3>How it was implemented</h3>
+<p>Steps 1 and 2 were done by the developer in the Vercel dashboard. Steps 3 to 5 were done by the engineering side: a curl sweep against every URL used in the metadata, the gate written into the submit procedure, and a standing note added to the project memory (“legal URLs live on Vercel, check before submitting”).</p>
+
+<h3>Before / after</h3>
+<table>
+<thead><tr><th>URL</th><th class="before">Before (15 Dec 12:25 UTC)</th><th class="after">After (15 Dec 16:19 UTC)</th></tr></thead>
+<tbody>
+<tr><td>https://ourmynd.com/</td><td class="before">402 DEPLOYMENT_DISABLED, 78 B error page</td><td class="after">200, full site</td></tr>
+<tr><td>https://ourmynd.com/privacy</td><td class="before">402</td><td class="after">200, 27.6 KB, title “Privacy Policy · OurMynd”, 15 sections incl. AI processing and deletion</td></tr>
+<tr><td>https://ourmynd.com/terms</td><td class="before">402</td><td class="after">200, 26.4 KB, title “Terms &amp; Conditions · OurMynd”, subscription and auto-renewal terms present</td></tr>
+<tr><td>https://ourmynd.com/support</td><td class="before">402</td><td class="after">200, 12.6 KB, title “Support · OurMynd”, support address present</td></tr>
+</tbody></table>
+<pre>$ for p in privacy terms support; do curl -sS -o /dev/null -w "%{http_code} %{size_download}B\n" -L https://ourmynd.com/$p; done
+200 27604B
+200 26427B
+200 12621B</pre>
+<div class="box green"><b>Gate at submit time:</b> the same three requests run again immediately before the submit call. Any non-200 stops the submission.</div>
+
+<!-- ============================================================ -->
+<h2 class="action">A2 · Correct the App Privacy labels <span class="st OPEN">OPEN</span></h2>
+
+<h3>Why it was red</h3>
+<p>Rejection of 10 Dec 2026, Guideline 5.1.2(i): “the app privacy information indicates the app collects data in order to track the user, but the app does not use App Tracking Transparency to request permission before tracking.” The reviewer did not find tracking in the app. The reviewer read the App Privacy questionnaire in App Store Connect, where <b>Email Address</b> was answered “Used for Tracking: Yes”. Apple then expects the ATT prompt, which the app rightly does not have.</p>
+
+<h3>Root cause</h3>
+<p>A questionnaire answer, not app behaviour. The app has no advertising SDK, no analytics SDK, and never shares data with a data broker. The privacy manifest shipped in the binary says <code>NSPrivacyTracking = false</code> and marks every collected type <code>Tracking = false</code>. The questionnaire contradicted the binary, and the questionnaire is what the reviewer reads.</p>
+
+<h3>Solution plan</h3>
+<p>Two ways to clear 5.1.2(i): add an ATT prompt, or correct the label. Adding ATT would be wrong: the app does not track, an ATT prompt for nothing is itself misleading, and it would create a permission screen with no purpose. The correct fix is to make the questionnaire match the binary.</p>
+<ol>
+  <li><b>App side:</b> make the privacy manifest the single source of truth and complete it. Every data type the app collects must be listed with <code>Tracking = false</code>. Purchase History was missing (the app has sold subscriptions since build 24 and the server stores each account's plan, status and Apple transaction id).</li>
+  <li><b>Documentation:</b> keep <code>appreview/asc-privacy-answers.md</code> in step with the manifest, so the questionnaire can be filled from one page without interpretation.</li>
+  <li><b>App Store Connect (Account Holder or Admin only):</b>
+    <ol type="a">
+      <li>App Store Connect → My Apps → OurMynd → left sidebar <b>App Privacy</b>.</li>
+      <li>Under <b>Data Types</b> press <b>Edit</b>. Open <b>Email Address</b>. For the question “Are you or your third-party partners using this data for tracking purposes?” select <b>No</b>. Save.</li>
+      <li>Open every other listed type (Name, User ID, Health &amp; Fitness, Audio Data, Photos or Videos, Other User Content) and confirm the same question is <b>No</b>.</li>
+      <li>Press <b>Edit</b> next to Data Types again, tick <b>Purchase History</b>, Next. Purpose: <b>App Functionality</b>. Linked to the user's identity: <b>Yes</b>. Used for tracking: <b>No</b>. Save.</li>
+      <li>Press <b>Publish</b> at the top right of the App Privacy page. Until Publish is pressed the edit is a draft and the reviewer sees the old answers.</li>
+    </ol>
+  </li>
+  <li><b>Verify:</b> the App Privacy page shows the heading <b>Data Linked to You</b> only. There must be <b>no</b> heading <b>Data Used to Track You</b>. A screenshot of that page is the evidence; the API does not expose these answers (the <code>appDataUsages</code> resource returns 404), so this cannot be checked programmatically.</li>
+</ol>
+
+<h3>Expected questionnaire, type by type</h3>
+<table>
+<thead><tr><th>Data type (App Store Connect name)</th><th>Manifest key</th><th>Collected</th><th>Linked to user</th><th>Used for tracking</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>Email Address</td><td>EmailAddress</td><td>Yes</td><td>Yes</td><td><b>No</b> (was Yes)</td><td>App Functionality</td></tr>
+<tr><td>Name</td><td>Name</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td>User ID</td><td>UserID</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td>Health &amp; Fitness (mood, energy)</td><td>Health</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td>Audio Data (voice notes)</td><td>AudioData</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td>Photos or Videos (avatar)</td><td>PhotosorVideos</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td>Other User Content (tasks, notes, memory, coach messages)</td><td>OtherUserContent</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+<tr><td><b>Purchase History</b> (new)</td><td>PurchaseHistory</td><td>Yes</td><td>Yes</td><td>No</td><td>App Functionality</td></tr>
+</tbody></table>
+
+<h3>How the app side was implemented (build 26)</h3>
+<p>File <code>ios/Runner/PrivacyInfo.xcprivacy</code>, one dictionary added after User ID. <code>plutil -lint</code> passes. The manifest now declares eight types; <code>NSPrivacyTracking</code> stays false; no tracking domains.</p>
+<pre>&lt;dict&gt;
+  &lt;key&gt;NSPrivacyCollectedDataType&lt;/key&gt;
+  &lt;string&gt;NSPrivacyCollectedDataTypePurchaseHistory&lt;/string&gt;
+  &lt;key&gt;NSPrivacyCollectedDataTypeLinked&lt;/key&gt;   &lt;true/&gt;
+  &lt;key&gt;NSPrivacyCollectedDataTypeTracking&lt;/key&gt; &lt;false/&gt;
+  &lt;key&gt;NSPrivacyCollectedDataTypePurposes&lt;/key&gt;
+  &lt;array&gt;&lt;string&gt;NSPrivacyCollectedDataTypePurposeAppFunctionality&lt;/string&gt;&lt;/array&gt;
+&lt;/dict&gt;</pre>
+
+<h3>Before / after</h3>
+<table>
+<thead><tr><th>Item</th><th class="before">Before (build 25, 10 Dec)</th><th class="after">After (build 26)</th></tr></thead>
+<tbody>
+<tr><td>Questionnaire: Email Address, used for tracking</td><td class="before">Yes</td><td class="after"><b>No</b> (to be set by Account Holder, step 3b)</td></tr>
+<tr><td>Questionnaire: Purchase History</td><td class="before">Not declared, although IAP has been live since build 24</td><td class="after">Declared, linked, not tracking (step 3d)</td></tr>
+<tr><td>Manifest data types</td><td class="before">7</td><td class="after">8 (Purchase History added), all Tracking = false</td></tr>
+<tr><td>Manifest NSPrivacyTracking</td><td class="before">false</td><td class="after">false (unchanged, correct)</td></tr>
+<tr><td>ATT prompt in app</td><td class="before">None</td><td class="after">None, correctly: no tracking takes place</td></tr>
+<tr><td>Answers document</td><td class="before">Did not warn about the tracking question</td><td class="after">Bold warning under §4, Purchase History row, §6 rewritten for live IAP</td></tr>
+<tr><td>Notes for Review</td><td class="before">Silent on the point</td><td class="after">§0 states the app does not track, the manifest says so, and the label has been corrected</td></tr>
+</tbody></table>
+<div class="box red"><b>Left to do:</b> steps 3a to 3e and the screenshot in step 4. Nothing else in this action is outstanding.</div>
+
+<!-- ============================================================ -->
+<h2 class="action">A3 · Rebuild the review submission <span class="st PARTIAL">PARTIAL</span></h2>
+
+<h3>Why it was red</h3>
+<p>A rejected submission does not go away. It sits in state <code>UNRESOLVED_ISSUES</code> and keeps the version locked to the rejected build (25). Until it is cancelled no new build can be attached, and the subscriptions it contained are stranded inside it. Nothing can be resubmitted from that position.</p>
+
+<h3>Root cause</h3>
+<p>How App Store Connect models review: a submission is a container of items (version, subscription group, each subscription). Rejection freezes the container. The API can cancel the container and swap the build on the version, but it cannot put subscriptions into a new container; that step exists only in the web UI.</p>
+
+<h3>Solution plan</h3>
+<ol>
+  <li>Cancel submission <code>c71a54d3</code> (API: <code>PATCH /v1/reviewSubmissions/{id}</code> with <code>canceled: true</code>). Done.</li>
+  <li>Attach build 26 to version 1.0 (API: <code>PATCH /v1/appStoreVersions/{id}/relationships/build</code>). Done.</li>
+  <li>Replace Notes for Review with the build-26 text that answers both 10 Dec reasons in a new §0, under the 4,000-character limit. Done: 3,979 characters live.</li>
+  <li>Give testers build 26 so the reviewer-visible build matches what testers ran. Done: Internal Testers group, <code>IN_BETA_TESTING</code>.</li>
+  <li><b>Add both subscriptions to the new draft</b> in the web UI: Subscriptions → OurMynd Premium → OurMynd Pro Monthly → <b>Add for Review</b>; same for Yearly. <b>Open.</b></li>
+  <li>Verify the draft holds exactly four items (version 1.0 / build 26, group “OurMynd Premium”, Monthly, Yearly), re-run the A1 URL gate, then submit. Waits on step 5.</li>
+</ol>
+
+<h3>Before / after (live state, queried 15 Dec 16:30 UTC)</h3>
+<table>
+<thead><tr><th>Object</th><th class="before">Before</th><th class="after">After</th></tr></thead>
+<tbody>
+<tr><td>Submission c71a54d3</td><td class="before">UNRESOLVED_ISSUES, holding version 1.0</td><td class="after">Cancelled. Open submissions: none</td></tr>
+<tr><td>Version 1.0 state</td><td class="before">REJECTED, locked</td><td class="after">PREPARE_FOR_SUBMISSION, editable</td></tr>
+<tr><td>Build attached to 1.0</td><td class="before">25</td><td class="after">26 (VALID)</td></tr>
+<tr><td>com.ourmynd.app.pro.monthly</td><td class="before">Inside the rejected submission</td><td class="after">READY_TO_SUBMIT</td></tr>
+<tr><td>com.ourmynd.app.pro.yearly</td><td class="before">Inside the rejected submission</td><td class="after">READY_TO_SUBMIT</td></tr>
+<tr><td>Notes for Review</td><td class="before">Build 25 text, 4,444 chars at first draft (over limit)</td><td class="after">Build 26 text, 3,979 chars, §0 answers 5.1.1(iv) and 5.1.2(i)</td></tr>
+<tr><td>Build 26 with testers</td><td class="before">Not released</td><td class="after">Internal Testers, IN_BETA_TESTING</td></tr>
+<tr><td>Draft submission items</td><td class="before">n/a</td><td class="after">Version only, until step 5 adds the two products</td></tr>
+</tbody></table>
+<div class="box red"><b>Left to do:</b> step 5 in App Store Connect, then step 6 on the word “submit”.</div>
+
+<!-- ============================================================ -->
+<h2 class="action">Appendix · The other half of the 10 Dec rejection, already green</h2>
+<p>Guideline 5.1.1(iv) was the first reason on 10 Dec: the “give consent” button on the Health data screen. It is PASS in the checklist and ships in build 26, so it is not red, but it is the same rejection and the same before/after format applies.</p>
+
+<h3>Root cause</h3>
+<p>Apple's HIG for pre-permission screens requires the affirmative button to be neutral (“Continue”, “Next”) so the user is not nudged. Apple named one screen; five more had the same loaded wording. Fixing one would have invited the same rejection on the next screen a reviewer opened.</p>
+
+<h3>Before / after, every screen</h3>
+<table>
+<thead><tr><th>Screen (file)</th><th class="before">Before</th><th class="after">After (build 26)</th><th>Decline path</th></tr></thead>
+<tbody>
+<tr><td>Health data (profile/health_data_screen.dart) <b>named by Apple</b></td><td class="before">give consent</td><td class="after">continue</td><td>unchanged</td></tr>
+<tr><td>Health consent, onboarding (health_consent_screen.dart)</td><td class="before">yes, use it to help me</td><td class="after">continue</td><td>“not right now”, unchanged</td></tr>
+<tr><td>AI coach consent (ai_consent_screen.dart)</td><td class="before">agree, open the coach</td><td class="after">continue</td><td>unchanged</td></tr>
+<tr><td>Notification primer (widgets/notification_primer.dart)</td><td class="before">yes, remind me</td><td class="after">continue</td><td>unchanged</td></tr>
+<tr><td>Voice consent (widgets/voice_consent.dart)</td><td class="before">Allow</td><td class="after">Continue</td><td>unchanged</td></tr>
+<tr><td>Calendar consent (widgets/calendar_consent.dart)</td><td class="before">Allow</td><td class="after">Continue</td><td>unchanged</td></tr>
+</tbody></table>
+
+<h3>How it was implemented</h3>
+<ul>
+  <li>Label-only change in six files; no flow, gate or default changed. The decline paths and the “ask again later” behaviour are untouched.</li>
+  <li>Three tests that asserted the old labels were updated to the new ones (calendar, voice, coach gate). No test was weakened: each still asserts the consent gate blocks until the user acts.</li>
+  <li>Verification: <code>flutter analyze lib</code> 0 errors, 0 warnings; full suite 523 of 523 passing; build 26 uploaded, processed VALID.</li>
+  <li>Notes for Review §0 tells the reviewer which screen was named, that it is the app's own consent (there is no HealthKit in the app), and that all six screens now use neutral wording.</li>
+</ul>
+
+<h2>Submission sequence once A2 and A3 step 5 are done</h2>
+<ol>
+  <li>A1 gate: three URLs must return 200.</li>
+  <li>Read the draft submission: exactly four items (version with build 26, group, Monthly, Yearly). Any other count stops here.</li>
+  <li>Confirm Notes for Review is still the build-26 text and the attachment (review video) is present.</li>
+  <li>Submit. Confirm the state becomes <code>WAITING_FOR_REVIEW</code> and both products move to <code>WAITING_FOR_REVIEW</code>.</li>
+  <li>Report the submission id and timestamp. Not “done” before step 4 is confirmed.</li>
+</ol>
+<p class="small">Prepared from the repository at commit ea132db and the live App Store Connect state. All times UTC.</p>
+
+</body>
+</html>
