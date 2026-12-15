@@ -28,7 +28,7 @@ class _PuterHostState extends State<PuterHost> {
     transparentBackground: true,
   );
 
-  // The bridge is served over http://localhost - a SECURE CONTEXT, required for
+  // The bridge is served over the loopback interface - a SECURE CONTEXT, required for
   // navigator.mediaDevices.getUserMedia (mic). The server itself is owned by the
   // app-lifetime [PuterService] (on an ephemeral port) so it survives this
   // widget rebuilding/disposing and never collides across two app instances.

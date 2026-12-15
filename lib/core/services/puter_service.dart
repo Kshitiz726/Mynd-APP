@@ -53,7 +53,8 @@ class PuterService {
   // CONTEXT, so getUserMedia/mic works). We use dart:io's HttpServer on an
   // EPHEMERAL port instead of a fixed-port InAppLocalhostServer because the
   // latter is unreliable on Windows AND a fixed port collides when two app
-  // instances run - both were the "localhost refused to connect" on Connect.
+  // instances run - both were the "refused to connect" error on the old
+  // Connect screen.
   int? _serverPort;
   Completer<void>? _serverReady;
 
@@ -85,7 +86,7 @@ class PuterService {
           await req.response.close();
         }
       });
-      debugPrint('[puter] asset server on http://localhost:$_serverPort');
+      debugPrint('[puter] recorder page served on loopback port $_serverPort');
     } catch (e) {
       debugPrint('[puter] asset server bind failed: $e');
     } finally {
