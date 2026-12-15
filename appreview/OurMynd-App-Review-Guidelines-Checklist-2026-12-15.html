@@ -5,7 +5,7 @@
 <title>OurMynd — App Store Review Guidelines Compliance Checklist</title>
 <style>
   @page { size: A4; margin: 14mm 12mm 16mm 12mm;
-    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026 · rev 2"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #666; } }
   * { box-sizing: border-box; }
   body { font: 9.4pt/1.38 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
@@ -52,7 +52,7 @@
     <tr><td class="k">Category</td><td>Productivity (primary) · Health &amp; Fitness (secondary)</td></tr>
     <tr><td class="k">Monetisation</td><td>Auto-renewable subscriptions via StoreKit: <code>com.ourmynd.app.pro.monthly</code> £9.99 · <code>com.ourmynd.app.pro.yearly</code> £99.99 · group “OurMynd Premium”</td></tr>
     <tr><td class="k">Device family</td><td>iPhone only (<code>TARGETED_DEVICE_FAMILY = 1</code>); runs on iPad in compatibility mode</td></tr>
-    <tr><td class="k">Audit date</td><td>15 December 2026</td></tr>
+    <tr><td class="k">Audit date</td><td>15 December 2026 (rev 2, 16:19 UTC: legal URLs restored and re-verified)</td></tr>
     <tr><td class="k">Guideline revision</td><td>App Review Guidelines as published at audit date (sections 1–5, Before/After You Submit)</td></tr>
     <tr><td class="k">Prior rejections</td><td>2 Nov 2026 — 5.1.1(i)/5.1.2(i) AI data sharing · 25 Nov 2026 — Terms of Use link in metadata · 10 Dec 2026 — 5.1.1(iv) consent button wording, 5.1.2(i) tracking label without ATT</td></tr>
   </table>
@@ -69,16 +69,16 @@
 <div class="box red">
   <b>Open actions before resubmission (in order)</b>
   <ol>
-    <li><b>Restore ourmynd.com.</b> Every path returns <code>402 DEPLOYMENT_DISABLED</code> from Vercel (checked 15 Dec 12:25 UTC). Privacy Policy, Terms of Use and Support URLs are all dead. Blocks 1.5, 2.1(a), 5.1.1(i), and re-triggers the 25 Nov rejection. Owner: Vercel dashboard (billing or usage). Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all return 200.</li>
+    <li><b>Restore ourmynd.com — DONE.</b> Site was <code>402 DEPLOYMENT_DISABLED</code> at 12:25 UTC; redeployed by the developer and re-checked 15 Dec 16:19 UTC: <code>/privacy</code> (27.6 KB), <code>/terms</code> (26.4 KB), <code>/support</code> (12.6 KB) and the root all return 200 with full page content. Re-check once more immediately before pressing Submit.</li>
     <li><b>Correct App Privacy labels</b> in App Store Connect: Email Address → <i>Used for Tracking: No</i> (every data type must say No); add Purchase History (linked, not tracking, App Functionality) to match the manifest. Owner: Account Holder/Admin. Blocks 5.1.2(i).</li>
-    <li><b>Rebuild the submission:</b> cancel submission <code>c71a54d3</code> (UNRESOLVED_ISSUES, holds the version), attach build 26, re-add both subscriptions to the draft in App Store Connect (API cannot), confirm four items, submit.</li>
+    <li><b>Rebuild the submission:</b> submission <code>c71a54d3</code> cancelled and build 26 attached to version 1.0 (done 15 Dec). Remaining: re-add both subscriptions to the draft in App Store Connect (API cannot), confirm four items (version, group, monthly, yearly), submit.</li>
   </ol>
 </div>
 
 <h2>Before You Submit</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
 <tr><td class="id">BYS-1</td><td class="rule">Tested for crashes and bugs on device</td><td class="st PASS">PASS</td><td>523 automated tests green; <code>flutter analyze</code> 0 errors/0 warnings; sandbox purchase completed end to end on TestFlight build 25; build 26 changes are label-only plus manifest.</td></tr>
-<tr><td class="id">BYS-2</td><td class="rule">All app information and metadata complete and accurate</td><td class="st ACTION">ACTION</td><td>Description, keywords, subtitle, screenshots audited clean (metadata-audit 0 findings). <b>Privacy, Terms and Support URLs currently 402.</b> See open action 1.</td></tr>
+<tr><td class="id">BYS-2</td><td class="rule">All app information and metadata complete and accurate</td><td class="st PASS">PASS</td><td>Description, keywords, subtitle, screenshots audited clean (metadata-audit 0 findings). Privacy, Terms and Support URLs verified 200 on 15 Dec 16:19 UTC after the Vercel redeploy.</td></tr>
 <tr><td class="id">BYS-3</td><td class="rule">Contact information up to date</td><td class="st PASS">PASS</td><td>App Review contact: name, phone in international format (+44…), email — all set.</td></tr>
 <tr><td class="id">BYS-4</td><td class="rule">Full access for App Review (demo account or demo mode)</td><td class="st PASS">PASS</td><td>“Continue as guest” creates a complete account in one tap; <code>demoAccountRequired = false</code>; notes section 1 explains.</td></tr>
 <tr><td class="id">BYS-5</td><td class="rule">Backend services live and accessible</td><td class="st PASS">PASS</td><td>Render <code>/health</code> → <code>{"ok":true,"db":"up"}</code>; app falls back to compiled host when <code>servers.json</code> is non-200.</td></tr>
@@ -96,7 +96,7 @@
 <tr><td class="id">1.1.5</td><td class="rule">No inflammatory religious commentary</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">1.1.6</td><td class="rule">No false information or trick/joke functionality</td><td class="st PASS">PASS</td><td>No fake data or prank features; motivation line is labelled as such.</td></tr>
 <tr><td class="id">1.1.7</td><td class="rule">No profiting from current tragedies</td><td class="st NA">N/A</td><td>None.</td></tr>
-<tr><td class="id">1.2</td><td class="rule">User-generated content: filter, report, block, published contact</td><td class="st NOTE">NOTE</td><td><b>Report</b>: “Report or block” on pairing (before the room) and by long-press in the room. <b>Block</b>: enforced server-side; Blocked accounts list with unblock. <b>Contact</b>: support@ourmynd.com in app and terms (support URL is open action 1). <b>Filtering</b>: rooms carry no text or audio channel (voice chain unreachable in UI), so nothing is posted to filter. Residual: anonymous pairing resembles “random chat”; mitigated by no chat/voice, report-before-entry, and random display names.</td></tr>
+<tr><td class="id">1.2</td><td class="rule">User-generated content: filter, report, block, published contact</td><td class="st NOTE">NOTE</td><td><b>Report</b>: “Report or block” on pairing (before the room) and by long-press in the room. <b>Block</b>: enforced server-side; Blocked accounts list with unblock. <b>Contact</b>: support@ourmynd.com in app and terms (support URL verified 200). <b>Filtering</b>: rooms carry no text or audio channel (voice chain unreachable in UI), so nothing is posted to filter. Residual: anonymous pairing resembles “random chat”; mitigated by no chat/voice, report-before-entry, and random display names.</td></tr>
 <tr><td class="id">1.2.1</td><td class="rule">Creator content moderation and age restriction</td><td class="st NA">N/A</td><td>No creator platform.</td></tr>
 <tr><td class="id">1.3</td><td class="rule">Kids Category requirements</td><td class="st NA">N/A</td><td>Not in Kids Category; terms set 16+.</td></tr>
 <tr><td class="id">1.4</td><td class="rule">No risk of physical harm</td><td class="st PASS">PASS</td><td>Planning/coaching tool; no medical measurements or instructions.</td></tr>
@@ -105,14 +105,14 @@
 <tr><td class="id">1.4.3</td><td class="rule">No encouragement of tobacco, drugs, excessive alcohol</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">1.4.4</td><td class="rule">DUI checkpoints / reckless driving</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">1.4.5</td><td class="rule">No physically risky challenges</td><td class="st NA">N/A</td><td>None.</td></tr>
-<tr><td class="id">1.5</td><td class="rule">Developer information: app and Support URL reach you</td><td class="st ACTION">ACTION</td><td>In-app: support email on Profile and in terms. <b>Support URL https://ourmynd.com/support → 402.</b> Open action 1.</td></tr>
+<tr><td class="id">1.5</td><td class="rule">Developer information: app and Support URL reach you</td><td class="st PASS">PASS</td><td>In-app: support email on Profile and in terms. Support URL https://ourmynd.com/support → 200 (12.6 KB, verified 15 Dec 16:19 UTC).</td></tr>
 <tr><td class="id">1.6</td><td class="rule">Data security measures</td><td class="st PASS">PASS</td><td>HTTPS only; short-lived JWT + refresh; Apple receipts verified server-side against Apple roots; no API keys in the binary; Supabase RLS.</td></tr>
 <tr><td class="id">1.7</td><td class="rule">Reporting criminal activity involves law enforcement</td><td class="st NA">N/A</td><td>No such feature.</td></tr>
 </tbody></table>
 
 <h2>2. Performance</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
-<tr><td class="id">2.1(a)</td><td class="rule">App completeness: final build, functional URLs, no placeholders, demo access</td><td class="st ACTION">ACTION</td><td>Final build, no placeholder content, guest access. <b>Legal URLs 402</b> — open action 1.</td></tr>
+<tr><td class="id">2.1(a)</td><td class="rule">App completeness: final build, functional URLs, no placeholders, demo access</td><td class="st PASS">PASS</td><td>Final build 26, no placeholder content, guest access. Privacy, Terms and Support URLs all 200 (verified 15 Dec 16:19 UTC).</td></tr>
 <tr><td class="id">2.1(b)</td><td class="rule">IAPs complete, visible and functional for the reviewer</td><td class="st PASS">PASS</td><td>Both subscriptions READY_TO_SUBMIT with prices, localisations, review screenshots; purchase verified end to end in sandbox; path in notes section 3.</td></tr>
 <tr><td class="id">2.2</td><td class="rule">Betas on TestFlight, not the App Store</td><td class="st PASS">PASS</td><td>TestFlight used for internal testers; store build is final.</td></tr>
 <tr><td class="id">2.3</td><td class="rule">Accurate metadata reflecting the core experience</td><td class="st PASS">PASS</td><td>Description corrected (no “shared soundtrack”); screenshots recaptured from current build; paywall copy matches.</td></tr>
@@ -190,7 +190,7 @@
 
 <h2>5. Legal</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
-<tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st ACTION">ACTION</td><td>In-app links on login, paywall and Health data screen. Policy text (appreview/privacy.html) names mood/energy, Groq, retention and deletion. <b>Hosted URL returns 402</b> — open action 1.</td></tr>
+<tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st PASS">PASS</td><td>In-app links on login, paywall and Health data screen. Policy text names mood/energy, third-party AI processing, retention and deletion. Hosted at https://ourmynd.com/privacy → 200 (27.6 KB, verified 15 Dec 16:19 UTC).</td></tr>
 <tr><td class="id">5.1.1(ii)</td><td class="rule">Consent for data collection; easy withdrawal; clear purpose strings</td><td class="st PASS">PASS</td><td>Consent screens before coach, dictation and calendar; withdraw in Profile → Health data; purpose strings present for calendar, camera, location, microphone, photos, speech.</td></tr>
 <tr><td class="id">5.1.1(iii)</td><td class="rule">Data minimisation</td><td class="st NOTE">NOTE</td><td>Location at low accuracy, reduced to a town name on device; mail read over IMAP on device; system pickers for files/photos. <i>Info.plist declares <code>NSLocationAlwaysAndWhenInUseUsageDescription</code> although only When-In-Use is requested — remove in a later build.</i></td></tr>
 <tr><td class="id">5.1.1(iv)</td><td class="rule">Respect permission settings; no manipulation into consent</td><td class="st PASS">PASS</td><td><b>Fixed in build 26.</b> All six pre-permission screens (health ×2, coach, notifications, microphone, calendar) use “Continue” / “Not now”; no HealthKit is used.</td></tr>
@@ -221,7 +221,7 @@
 <tr><td class="id">5.4</td><td class="rule">VPN apps</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">5.5</td><td class="rule">Mobile Device Management</td><td class="st NA">N/A</td><td>None.</td></tr>
 <tr><td class="id">5.6</td><td class="rule">Developer Code of Conduct</td><td class="st PASS">PASS</td><td>No manipulative practices; honest metadata and notes.</td></tr>
-<tr><td class="id">5.6.1</td><td class="rule">Review prompts use the system API</td><td class="st VERIFY">VERIFY</td><td>No custom review prompt was found; confirm no in-app “rate us” dialog exists before a later version adds one.</td></tr>
+<tr><td class="id">5.6.1</td><td class="rule">Review prompts use the system API</td><td class="st PASS">PASS</td><td>No review package in pubspec and no rating or review prompt anywhere in lib or ios (searched 15 Dec). The old “write a review” row on Profile was removed before build 26. If a later version adds one, it must use SKStoreReviewController.</td></tr>
 <tr><td class="id">5.6.2</td><td class="rule">Accurate developer identity</td><td class="st PASS">PASS</td><td>Company name, number and registered office in terms; matches the developer account.</td></tr>
 <tr><td class="id">5.6.3</td><td class="rule">No discovery fraud</td><td class="st PASS">PASS</td><td>None.</td></tr>
 <tr><td class="id">5.6.4</td><td class="rule">App quality</td><td class="st PASS">PASS</td><td>Test suite, no crash reports, sandbox-verified purchase.</td></tr>
