@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OurMynd — App Store Review Guidelines Compliance Checklist</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm 16mm 12mm;
+    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #666; } }
+  * { box-sizing: border-box; }
+  body { font: 9.4pt/1.38 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: -.3px; }
+  h2 { font-size: 13pt; margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #111; page-break-after: avoid; }
+  h3 { font-size: 10.5pt; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 6px; }
+  .cover { border: 1px solid #111; padding: 12px 14px; margin-bottom: 12px; }
+  .cover table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+  .cover td { padding: 3px 6px 3px 0; vertical-align: top; }
+  .cover td.k { width: 150px; color: #444; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 2px; }
+  .legend span { font-size: 8.4pt; padding: 2px 7px; border-radius: 3px; border: 1px solid #999; }
+  .summary { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 9pt; }
+  .summary th, .summary td { border: 1px solid #999; padding: 4px 8px; text-align: center; }
+  .summary th { background: #eee; }
+  table.rules { width: 100%; border-collapse: collapse; margin: 4px 0 10px; page-break-inside: auto; }
+  table.rules thead { display: table-header-group; }
+  table.rules tr { page-break-inside: avoid; }
+  table.rules th { background: #eee; border: 1px solid #999; padding: 4px 6px; font-size: 8.6pt; text-align: left; }
+  table.rules td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; font-size: 8.8pt; }
+  td.id { width: 54px; font-weight: 700; white-space: nowrap; }
+  td.rule { width: 190px; }
+  td.st { width: 58px; text-align: center; font-weight: 700; font-size: 8.2pt; letter-spacing: .2px; }
+  .PASS { background: #e2f3e8; }  .ACTION { background: #fbe3e1; }  .NOTE { background: #fff2cf; }
+  .NA { background: #f1f1f1; color: #555; }  .VERIFY { background: #e4ecfb; }
+  .box { border: 1px solid #111; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  .box.red { border-color: #b32e2e; background: #fdf3f2; }
+  ol, ul { margin: 4px 0 6px 18px; padding: 0; } li { margin-bottom: 3px; }
+  .sign { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .sign div { border-top: 1px solid #111; padding-top: 4px; font-size: 8.6pt; color: #444; }
+  .small { font-size: 8.4pt; color: #444; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>App Store Review Guidelines — Compliance Checklist</h1>
+  <p class="small">Standard form. Every numbered rule in the current App Review Guidelines, assessed against the build about to be submitted. Status is evidence-based: PASS means verified in code, configuration or App Store Connect; ACTION means it must be fixed before resubmission; NOTE is a residual risk that does not block; VERIFY is a point this audit could not confirm from the repository.</p>
+  <table>
+    <tr><td class="k">Application</td><td><b>OurMynd</b> — <code>com.ourmynd.app</code> · Apple ID 6802791162</td></tr>
+    <tr><td class="k">Version under review</td><td>1.0, build <b>26</b> (uploaded 15 Dec 2026; replaces build 25, rejected 10 Dec 2026)</td></tr>
+    <tr><td class="k">Submitting entity</td><td>The Social Globe Ltd (England &amp; Wales, no. 13923693)</td></tr>
+    <tr><td class="k">Category</td><td>Productivity (primary) · Health &amp; Fitness (secondary)</td></tr>
+    <tr><td class="k">Monetisation</td><td>Auto-renewable subscriptions via StoreKit: <code>com.ourmynd.app.pro.monthly</code> £9.99 · <code>com.ourmynd.app.pro.yearly</code> £99.99 · group “OurMynd Premium”</td></tr>
+    <tr><td class="k">Device family</td><td>iPhone only (<code>TARGETED_DEVICE_FAMILY = 1</code>); runs on iPad in compatibility mode</td></tr>
+    <tr><td class="k">Audit date</td><td>15 December 2026</td></tr>
+    <tr><td class="k">Guideline revision</td><td>App Review Guidelines as published at audit date (sections 1–5, Before/After You Submit)</td></tr>
+    <tr><td class="k">Prior rejections</td><td>2 Nov 2026 — 5.1.1(i)/5.1.2(i) AI data sharing · 25 Nov 2026 — Terms of Use link in metadata · 10 Dec 2026 — 5.1.1(iv) consent button wording, 5.1.2(i) tracking label without ATT</td></tr>
+  </table>
+  <div class="legend">
+    <span class="PASS">PASS — verified</span>
+    <span class="ACTION">ACTION — blocks submission</span>
+    <span class="NOTE">NOTE — residual risk, not blocking</span>
+    <span class="VERIFY">VERIFY — confirm in App Store Connect</span>
+    <span class="NA">N/A — rule does not apply</span>
+  </div>
+  <table class="summary" id="summary"><thead><tr><th>PASS</th><th>ACTION</th><th>NOTE</th><th>VERIFY</th><th>N/A</th><th>Total rules</th></tr></thead><tbody><tr id="counts"><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+</div>
+
+<div class="box red">
+  <b>Open actions before resubmission (in order)</b>
+  <ol>
+    <li><b>Restore ourmynd.com.</b> Every path returns <code>402 DEPLOYMENT_DISABLED</code> from Vercel (checked 15 Dec 12:25 UTC). Privacy Policy, Terms of Use and Support URLs are all dead. Blocks 1.5, 2.1(a), 5.1.1(i), and re-triggers the 25 Nov rejection. Owner: Vercel dashboard (billing or usage). Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all return 200.</li>
+    <li><b>Correct App Privacy labels</b> in App Store Connect: Email Address → <i>Used for Tracking: No</i> (every data type must say No); add Purchase History (linked, not tracking, App Functionality) to match the manifest. Owner: Account Holder/Admin. Blocks 5.1.2(i).</li>
+    <li><b>Rebuild the submission:</b> cancel submission <code>c71a54d3</code> (UNRESOLVED_ISSUES, holds the version), attach build 26, re-add both subscriptions to the draft in App Store Connect (API cannot), confirm four items, submit.</li>
+  </ol>
+</div>
+
+<h2>Before You Submit</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">BYS-1</td><td class="rule">Tested for crashes and bugs on device</td><td class="st PASS">PASS</td><td>523 automated tests green; <code>flutter analyze</code> 0 errors/0 warnings; sandbox purchase completed end to end on TestFlight build 25; build 26 changes are label-only plus manifest.</td></tr>
+<tr><td class="id">BYS-2</td><td class="rule">All app information and metadata complete and accurate</td><td class="st ACTION">ACTION</td><td>Description, keywords, subtitle, screenshots audited clean (metadata-audit 0 findings). <b>Privacy, Terms and Support URLs currently 402.</b> See open action 1.</td></tr>
+<tr><td class="id">BYS-3</td><td class="rule">Contact information up to date</td><td class="st PASS">PASS</td><td>App Review contact: name, phone in international format (+44…), email — all set.</td></tr>
+<tr><td class="id">BYS-4</td><td class="rule">Full access for App Review (demo account or demo mode)</td><td class="st PASS">PASS</td><td>“Continue as guest” creates a complete account in one tap; <code>demoAccountRequired = false</code>; notes section 1 explains.</td></tr>
+<tr><td class="id">BYS-5</td><td class="rule">Backend services live and accessible</td><td class="st PASS">PASS</td><td>Render <code>/health</code> → <code>{"ok":true,"db":"up"}</code>; app falls back to compiled host when <code>servers.json</code> is non-200.</td></tr>
+<tr><td class="id">BYS-6</td><td class="rule">Notes explain non-obvious features and every IAP</td><td class="st PASS">PASS</td><td>Notes for Review v26 (3,979 chars): what changed, access, IAP path and products, 1.2 flows, deletion, third parties, music, video.</td></tr>
+<tr><td class="id">BYS-7</td><td class="rule">Regulatory documentation where required</td><td class="st NA">N/A</td><td>Not a medical device; no regulated service offered.</td></tr>
+<tr><td class="id">BYS-8</td><td class="rule">Follows HIG and platform documentation</td><td class="st PASS">PASS</td><td>Pre-permission screens brought in line with HIG “Requesting permission” in build 26 (neutral Continue / Not now).</td></tr>
+</tbody></table>
+
+<h2>1. Safety</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">1.1.1</td><td class="rule">No defamatory, discriminatory or mean-spirited content</td><td class="st NA">N/A</td><td>No such content; the app is a planner and coach.</td></tr>
+<tr><td class="id">1.1.2</td><td class="rule">No realistic violence or encouragement of violence</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.1.3</td><td class="rule">No weapons or dangerous-object encouragement</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.1.4</td><td class="rule">No overtly sexual or pornographic material</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.1.5</td><td class="rule">No inflammatory religious commentary</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.1.6</td><td class="rule">No false information or trick/joke functionality</td><td class="st PASS">PASS</td><td>No fake data or prank features; motivation line is labelled as such.</td></tr>
+<tr><td class="id">1.1.7</td><td class="rule">No profiting from current tragedies</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.2</td><td class="rule">User-generated content: filter, report, block, published contact</td><td class="st NOTE">NOTE</td><td><b>Report</b>: “Report or block” on pairing (before the room) and by long-press in the room. <b>Block</b>: enforced server-side; Blocked accounts list with unblock. <b>Contact</b>: support@ourmynd.com in app and terms (support URL is open action 1). <b>Filtering</b>: rooms carry no text or audio channel (voice chain unreachable in UI), so nothing is posted to filter. Residual: anonymous pairing resembles “random chat”; mitigated by no chat/voice, report-before-entry, and random display names.</td></tr>
+<tr><td class="id">1.2.1</td><td class="rule">Creator content moderation and age restriction</td><td class="st NA">N/A</td><td>No creator platform.</td></tr>
+<tr><td class="id">1.3</td><td class="rule">Kids Category requirements</td><td class="st NA">N/A</td><td>Not in Kids Category; terms set 16+.</td></tr>
+<tr><td class="id">1.4</td><td class="rule">No risk of physical harm</td><td class="st PASS">PASS</td><td>Planning/coaching tool; no medical measurements or instructions.</td></tr>
+<tr><td class="id">1.4.1</td><td class="rule">Medical apps: accuracy, doctor reminder, regulatory link</td><td class="st PASS">PASS</td><td>Not a medical device — stated in description, terms and notes; coach directs crisis to emergency services; terms advise consulting a professional. Note: consider an in-app reminder near mood features.</td></tr>
+<tr><td class="id">1.4.2</td><td class="rule">Drug dosage calculators from approved entities</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.4.3</td><td class="rule">No encouragement of tobacco, drugs, excessive alcohol</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.4.4</td><td class="rule">DUI checkpoints / reckless driving</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.4.5</td><td class="rule">No physically risky challenges</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">1.5</td><td class="rule">Developer information: app and Support URL reach you</td><td class="st ACTION">ACTION</td><td>In-app: support email on Profile and in terms. <b>Support URL https://ourmynd.com/support → 402.</b> Open action 1.</td></tr>
+<tr><td class="id">1.6</td><td class="rule">Data security measures</td><td class="st PASS">PASS</td><td>HTTPS only; short-lived JWT + refresh; Apple receipts verified server-side against Apple roots; no API keys in the binary; Supabase RLS.</td></tr>
+<tr><td class="id">1.7</td><td class="rule">Reporting criminal activity involves law enforcement</td><td class="st NA">N/A</td><td>No such feature.</td></tr>
+</tbody></table>
+
+<h2>2. Performance</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">2.1(a)</td><td class="rule">App completeness: final build, functional URLs, no placeholders, demo access</td><td class="st ACTION">ACTION</td><td>Final build, no placeholder content, guest access. <b>Legal URLs 402</b> — open action 1.</td></tr>
+<tr><td class="id">2.1(b)</td><td class="rule">IAPs complete, visible and functional for the reviewer</td><td class="st PASS">PASS</td><td>Both subscriptions READY_TO_SUBMIT with prices, localisations, review screenshots; purchase verified end to end in sandbox; path in notes section 3.</td></tr>
+<tr><td class="id">2.2</td><td class="rule">Betas on TestFlight, not the App Store</td><td class="st PASS">PASS</td><td>TestFlight used for internal testers; store build is final.</td></tr>
+<tr><td class="id">2.3</td><td class="rule">Accurate metadata reflecting the core experience</td><td class="st PASS">PASS</td><td>Description corrected (no “shared soundtrack”); screenshots recaptured from current build; paywall copy matches.</td></tr>
+<tr><td class="id">2.3.1</td><td class="rule">Specific Notes for Review; no misleading marketing</td><td class="st PASS">PASS</td><td>Notes name every feature and both products; no claims the app does not deliver.</td></tr>
+<tr><td class="id">2.3.2</td><td class="rule">Description/screenshots indicate what needs purchase</td><td class="st PASS">PASS</td><td>Description carries a SUBSCRIPTION block with prices, renewal and cancellation; paywall screenshot included.</td></tr>
+<tr><td class="id">2.3.3</td><td class="rule">Screenshots show the app in use</td><td class="st PASS">PASS</td><td>Five 1320×2868 screenshots: coach, focus, schedule, feed, paywall.</td></tr>
+<tr><td class="id">2.3.4</td><td class="rule">Previews are screen captures of the app</td><td class="st NA">N/A</td><td>No App Preview on the product page.</td></tr>
+<tr><td class="id">2.3.5</td><td class="rule">Appropriate category</td><td class="st PASS">PASS</td><td>Productivity / Health &amp; Fitness.</td></tr>
+<tr><td class="id">2.3.6</td><td class="rule">Age rating answered honestly</td><td class="st PASS">PASS</td><td>Health &amp; wellness, messaging &amp; chat, user-generated content: yes. Dating, shared location, social-media-age-restricted: no (app has no age assurance). Unrestricted web: no.</td></tr>
+<tr><td class="id">2.3.7</td><td class="rule">Unique name ≤30 chars; relevant keywords; no stuffing</td><td class="st PASS">PASS</td><td>“OurMynd” (7); keywords describe the app; subtitle makes no unverifiable claims.</td></tr>
+<tr><td class="id">2.3.8</td><td class="rule">Metadata suitable for 4+</td><td class="st PASS">PASS</td><td>Icons and screenshots contain no mature content.</td></tr>
+<tr><td class="id">2.3.9</td><td class="rule">Rights to screenshot/preview materials; fictional account data</td><td class="st NOTE">NOTE</td><td>Screenshots use a development account. The review <i>attachment</i> (not metadata) shows a tester's email on the Blocked accounts screen; acceptable for review but re-record with a fictional account when convenient.</td></tr>
+<tr><td class="id">2.3.10</td><td class="rule">No other platforms' names/imagery; metadata focused on the app</td><td class="st PASS">PASS</td><td>None present.</td></tr>
+<tr><td class="id">2.3.11</td><td class="rule">Pre-order apps complete as submitted</td><td class="st NA">N/A</td><td>No pre-order.</td></tr>
+<tr><td class="id">2.3.12</td><td class="rule">“What's New” describes changes</td><td class="st NA">N/A</td><td>First release.</td></tr>
+<tr><td class="id">2.3.13</td><td class="rule">In-app events accurate</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">2.3.14</td><td class="rule">Creative assets guidelines</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">2.4.1</td><td class="rule">iPhone apps should run on iPad</td><td class="st NOTE">NOTE</td><td>iPhone-only target; runs on iPad in compatibility mode (reviewer used iPad Air 5th gen). Permitted; native iPad layout is a later improvement.</td></tr>
+<tr><td class="id">2.4.2</td><td class="rule">Power-efficient; no device strain or crypto mining</td><td class="st PASS">PASS</td><td>No background processing beyond audio playback.</td></tr>
+<tr><td class="id">2.4.3</td><td class="rule">Apple TV input requirements</td><td class="st NA">N/A</td><td>Not on tvOS.</td></tr>
+<tr><td class="id">2.4.4</td><td class="rule">No restart or system-settings suggestions unrelated to function</td><td class="st PASS">PASS</td><td>Only “allow in Settings” after a denied permission.</td></tr>
+<tr><td class="id">2.4.5</td><td class="rule">Mac App Store requirements</td><td class="st NA">N/A</td><td>Not on macOS App Store.</td></tr>
+<tr><td class="id">2.5.1</td><td class="rule">Public APIs only; runs on current OS</td><td class="st PASS">PASS</td><td>Flutter 3.44 stable; standard plugins; no private API.</td></tr>
+<tr><td class="id">2.5.2</td><td class="rule">Self-contained; no downloaded code changing features</td><td class="st PASS">PASS</td><td>Native code is all in the bundle. Puter.js runs inside WKWebView, which 2.5.6 permits; it adds no native capability.</td></tr>
+<tr><td class="id">2.5.3</td><td class="rule">No malware or harmful code</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">2.5.4</td><td class="rule">Background modes used for intended purpose</td><td class="st PASS">PASS</td><td><code>UIBackgroundModes = [audio]</code>, used for focus-session playback of a local file.</td></tr>
+<tr><td class="id">2.5.5</td><td class="rule">Functional on IPv6-only networks</td><td class="st PASS">PASS</td><td>All endpoints by hostname over HTTPS (Render, Supabase); no IPv4 literals.</td></tr>
+<tr><td class="id">2.5.6</td><td class="rule">Web browsing uses WebKit</td><td class="st PASS">PASS</td><td>flutter_inappwebview → WKWebView.</td></tr>
+<tr><td class="id">2.5.8</td><td class="rule">No alternate home-screen environments</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">2.5.9</td><td class="rule">Does not alter standard switches or native behaviours</td><td class="st PASS">PASS</td><td>None altered.</td></tr>
+<tr><td class="id">2.5.11</td><td class="rule">SiriKit and Shortcuts scope</td><td class="st NA">N/A</td><td>No intents.</td></tr>
+<tr><td class="id">2.5.12</td><td class="rule">CallKit / SMS fraud extension rules</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">2.5.13</td><td class="rule">Facial recognition for auth uses LocalAuthentication</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">2.5.14</td><td class="rule">Explicit consent and visible indication when recording</td><td class="st PASS">PASS</td><td>Voice dictation: consent sheet before the mic prompt; live mic icon and glowing orb while listening. Focus rooms transmit no audio (voice join is never invoked from the UI).</td></tr>
+<tr><td class="id">2.5.15</td><td class="rule">File selection includes Files app / iCloud</td><td class="st PASS">PASS</td><td>Music picker is the system document picker.</td></tr>
+<tr><td class="id">2.5.16</td><td class="rule">Widgets, extensions, notifications related to the app</td><td class="st PASS">PASS</td><td>Notifications are reminders the user set; no widgets/extensions.</td></tr>
+<tr><td class="id">2.5.17</td><td class="rule">Matter framework</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">2.5.18</td><td class="rule">Advertising placement and reporting</td><td class="st NA">N/A</td><td>No advertising.</td></tr>
+<tr><td class="id">2.5.19</td><td class="rule">No hidden, dormant or undocumented features</td><td class="st NOTE">NOTE</td><td>Room voice (LiveKit) and Community/Friends screens are compiled but unreachable from any UI and not described in notes. Not visible to a reviewer; recommend removing from the binary in a later build.</td></tr>
+</tbody></table>
+
+<h2>3. Business</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">3.1.1</td><td class="rule">Unlocking features uses In-App Purchase; restore mechanism</td><td class="st PASS">PASS</td><td>Pro sold only via StoreKit; Stripe hosted pages refused on iOS (<code>StorePolicy.canUseExternalCheckout = false</code>); Restore Purchases on the paywall.</td></tr>
+<tr><td class="id">3.1.1(a)</td><td class="rule">External purchase link entitlements</td><td class="st NA">N/A</td><td>No external links.</td></tr>
+<tr><td class="id">3.1.2</td><td class="rule">Auto-renewable subscriptions follow 3.1.2(a)–(c)</td><td class="st PASS">PASS</td><td>See rows below.</td></tr>
+<tr><td class="id">3.1.2(a)</td><td class="rule">Ongoing value; period ≥7 days; works across the user's devices; no extra tasks to unlock</td><td class="st PASS">PASS</td><td>Monthly and yearly; value is continuous (coach, memory, feed); entitlement is on the account, so any signed-in device; no gating tasks.</td></tr>
+<tr><td class="id">3.1.2(b)</td><td class="rule">Seamless upgrade/downgrade; no duplicate subscriptions</td><td class="st PASS">PASS</td><td>One group, two durations; StoreKit handles switching.</td></tr>
+<tr><td class="id">3.1.2(c)</td><td class="rule">Clear subscription information before purchase</td><td class="st PASS">PASS</td><td>Paywall lists what Pro includes, price, period, auto-renewal, cancellation path, Terms and Privacy links.</td></tr>
+<tr><td class="id">3.1.3</td><td class="rule">Other purchase methods (reader, multiplatform, enterprise, P2P, goods, free companion, ads mgmt)</td><td class="st NA">N/A</td><td>None used.</td></tr>
+<tr><td class="id">3.1.4</td><td class="rule">Hardware-specific content</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">3.1.5</td><td class="rule">Cryptocurrencies</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">3.2.1</td><td class="rule">Acceptable business practices</td><td class="st PASS">PASS</td><td>Nothing in the list is used.</td></tr>
+<tr><td class="id">3.2.2</td><td class="rule">Unacceptable practices (storefronts, ad fraud, fundraising, forced ratings, loans)</td><td class="st PASS">PASS</td><td>None present; no rating prompts; no fundraising.</td></tr>
+</tbody></table>
+
+<h2>4. Design</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">4.1</td><td class="rule">No copycats or impersonation</td><td class="st PASS">PASS</td><td>Original design; OurMynd is a registered UK trade mark (UK00004421008).</td></tr>
+<tr><td class="id">4.2</td><td class="rule">Minimum functionality beyond a repackaged website</td><td class="st PASS">PASS</td><td>Native planner, focus timer, calendar integration, reminders, coach, body doubling.</td></tr>
+<tr><td class="id">4.2.1–4.2.7</td><td class="rule">ARKit, marketing-only, companion install, templates, remote desktop</td><td class="st NA">N/A</td><td>None apply.</td></tr>
+<tr><td class="id">4.3</td><td class="rule">No spam or duplicate submissions</td><td class="st PASS">PASS</td><td>Single bundle; distinct product.</td></tr>
+<tr><td class="id">4.4</td><td class="rule">Extensions comply (keyboard, Safari)</td><td class="st NA">N/A</td><td>No extensions.</td></tr>
+<tr><td class="id">4.5.1</td><td class="rule">No scraping Apple sites</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">4.5.2</td><td class="rule">Apple Music / MusicKit rules</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">4.5.3</td><td class="rule">No spam via Apple services</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">4.5.4</td><td class="rule">Push notifications optional; not for marketing without opt-in</td><td class="st PASS">PASS</td><td>Primer offers “Not now”; app works without; notifications are only reminders the user set.</td></tr>
+<tr><td class="id">4.5.5</td><td class="rule">Game Center Player IDs</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">4.5.6</td><td class="rule">Apple emoji only via Unicode</td><td class="st PASS">PASS</td><td>No embedded emoji assets; none in metadata.</td></tr>
+<tr><td class="id">4.7</td><td class="rule">Mini apps, chatbots, plug-ins: privacy, moderation, 3.1, age identification</td><td class="st NOTE">NOTE</td><td>The optional “bring your own AI” path routes the coach through a Puter.js account inside a WebView — software not in the binary. Privacy disclosure shown first (names the provider); no payment inside it; no UGC surface. 4.7.5 age-identification mechanism is not implemented. Residual risk if 4.7 is applied strictly; option: hide the entry point for 1.0.</td></tr>
+<tr><td class="id">4.8</td><td class="rule">Third-party login paired with a privacy-preserving option</td><td class="st PASS">PASS</td><td>Google Sign-In is paired with Sign in with Apple; guest needs neither.</td></tr>
+<tr><td class="id">4.9</td><td class="rule">Apple Pay disclosure</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">4.10</td><td class="rule">No monetising built-in capabilities</td><td class="st NA">N/A</td><td>Pro unlocks app features only.</td></tr>
+</tbody></table>
+
+<h2>5. Legal</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
+<tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st ACTION">ACTION</td><td>In-app links on login, paywall and Health data screen. Policy text (appreview/privacy.html) names mood/energy, Groq, retention and deletion. <b>Hosted URL returns 402</b> — open action 1.</td></tr>
+<tr><td class="id">5.1.1(ii)</td><td class="rule">Consent for data collection; easy withdrawal; clear purpose strings</td><td class="st PASS">PASS</td><td>Consent screens before coach, dictation and calendar; withdraw in Profile → Health data; purpose strings present for calendar, camera, location, microphone, photos, speech.</td></tr>
+<tr><td class="id">5.1.1(iii)</td><td class="rule">Data minimisation</td><td class="st NOTE">NOTE</td><td>Location at low accuracy, reduced to a town name on device; mail read over IMAP on device; system pickers for files/photos. <i>Info.plist declares <code>NSLocationAlwaysAndWhenInUseUsageDescription</code> although only When-In-Use is requested — remove in a later build.</i></td></tr>
+<tr><td class="id">5.1.1(iv)</td><td class="rule">Respect permission settings; no manipulation into consent</td><td class="st PASS">PASS</td><td><b>Fixed in build 26.</b> All six pre-permission screens (health ×2, coach, notifications, microphone, calendar) use “Continue” / “Not now”; no HealthKit is used.</td></tr>
+<tr><td class="id">5.1.1(v)</td><td class="rule">Use without login where possible; in-app account deletion</td><td class="st PASS">PASS</td><td>Guest access; Profile → Account and your data → delete, verified against production (token invalid immediately after).</td></tr>
+<tr><td class="id">5.1.1(vi)</td><td class="rule">No surreptitious password discovery</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.1.1(vii)</td><td class="rule">SafariViewController visible, not for tracking</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">5.1.1(viii)</td><td class="rule">No compiling personal data from other sources</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.1.1(ix)</td><td class="rule">Regulated fields submitted by a legal entity</td><td class="st PASS">PASS</td><td>Submitted by The Social Globe Ltd; not a healthcare provider.</td></tr>
+<tr><td class="id">5.1.1(x)</td><td class="rule">Contact info requests optional</td><td class="st PASS">PASS</td><td>Name/email come from sign-in only; guest needs none.</td></tr>
+<tr><td class="id">5.1.2(i)</td><td class="rule">Permission before using/sharing data; name third-party AI; ATT if tracking</td><td class="st ACTION">ACTION</td><td>AI disclosure names the provider (Groq, or a connected model) before any message is sent; calendar titles disclosed before the OS prompt. <b>App Privacy label marks Email as “used for tracking” — the app does not track (manifest <code>NSPrivacyTracking=false</code>, no ad/analytics SDK), so set every type to No.</b> Open action 2.</td></tr>
+<tr><td class="id">5.1.2(ii)</td><td class="rule">No repurposing data without consent</td><td class="st PASS">PASS</td><td>Health context is used only for coaching; separate consent.</td></tr>
+<tr><td class="id">5.1.2(iii)</td><td class="rule">No surreptitious profiling</td><td class="st PASS">PASS</td><td>Memory is user-visible and editable.</td></tr>
+<tr><td class="id">5.1.2(iv)</td><td class="rule">No contact-database building or installed-app detection</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.1.2(v)</td><td class="rule">Contacting people from Contacts</td><td class="st NA">N/A</td><td>Contacts not accessed.</td></tr>
+<tr><td class="id">5.1.2(vi)</td><td class="rule">HomeKit/HealthKit/ARKit data not for marketing</td><td class="st NA">N/A</td><td>None of these frameworks are used.</td></tr>
+<tr><td class="id">5.1.2(vii)</td><td class="rule">Apple Pay data sharing</td><td class="st NA">N/A</td><td>Not used.</td></tr>
+<tr><td class="id">5.1.3(i)</td><td class="rule">Health data not for ads/mining; disclose specific health data</td><td class="st PASS">PASS</td><td>Mood and energy check-ins named in the policy and on the Health data screen; used only for coaching; no advertising exists.</td></tr>
+<tr><td class="id">5.1.3(ii)</td><td class="rule">No false HealthKit writes; no health data in iCloud</td><td class="st PASS">PASS</td><td>No HealthKit; data on our server only.</td></tr>
+<tr><td class="id">5.1.3(iii)–(iv)</td><td class="rule">Health research consent and ethics approval</td><td class="st NA">N/A</td><td>No research.</td></tr>
+<tr><td class="id">5.1.4</td><td class="rule">Kids: COPPA/GDPR; no kids-oriented terms outside Kids Category</td><td class="st PASS">PASS</td><td>16+; no kids terms in metadata.</td></tr>
+<tr><td class="id">5.1.5</td><td class="rule">Location only when relevant; notify and consent</td><td class="st PASS">PASS</td><td>Purpose string explains town-level use for daily motivation; OS consent; coordinates never leave the device.</td></tr>
+<tr><td class="id">5.2.1</td><td class="rule">No unlicensed third-party material</td><td class="st PASS">PASS</td><td>Fonts under SIL OFL; own artwork; trade mark owned.</td></tr>
+<tr><td class="id">5.2.2</td><td class="rule">Third-party services used with permission</td><td class="st PASS">PASS</td><td>Audius search and YouTube/Spotify links switched off; Groq under API terms.</td></tr>
+<tr><td class="id">5.2.3</td><td class="rule">No downloading/streaming third-party media without authorisation</td><td class="st NA">N/A</td><td>Only local files are played.</td></tr>
+<tr><td class="id">5.2.4</td><td class="rule">No implied Apple endorsement</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.2.5</td><td class="rule">Not confusingly similar to Apple products</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.3</td><td class="rule">Gaming, gambling, lotteries</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">5.4</td><td class="rule">VPN apps</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">5.5</td><td class="rule">Mobile Device Management</td><td class="st NA">N/A</td><td>None.</td></tr>
+<tr><td class="id">5.6</td><td class="rule">Developer Code of Conduct</td><td class="st PASS">PASS</td><td>No manipulative practices; honest metadata and notes.</td></tr>
+<tr><td class="id">5.6.1</td><td class="rule">Review prompts use the system API</td><td class="st VERIFY">VERIFY</td><td>No custom review prompt was found; confirm no in-app “rate us” dialog exists before a later version adds one.</td></tr>
+<tr><td class="id">5.6.2</td><td class="rule">Accurate developer identity</td><td class="st PASS">PASS</td><td>Company name, number and registered office in terms; matches the developer account.</td></tr>
+<tr><td class="id">5.6.3</td><td class="rule">No discovery fraud</td><td class="st PASS">PASS</td><td>None.</td></tr>
+<tr><td class="id">5.6.4</td><td class="rule">App quality</td><td class="st PASS">PASS</td><td>Test suite, no crash reports, sandbox-verified purchase.</td></tr>
+</tbody></table>
+
+<h2>After You Submit</h2>
+<table class="rules"><thead><tr><th>Ref</th><th>Point</th><th>Status</th><th>How it applies</th></tr></thead><tbody>
+<tr><td class="id">AYS-1</td><td class="rule">Timing</td><td class="st NOTE">NOTE</td><td>Repeat rejections lengthen review. This is the fourth submission; keep every response factual and complete.</td></tr>
+<tr><td class="id">AYS-2</td><td class="rule">Status updates</td><td class="st PASS">PASS</td><td>Tracked via App Store Connect API (<code>reviewSubmissions</code> state) and email.</td></tr>
+<tr><td class="id">AYS-3</td><td class="rule">Expedite requests</td><td class="st NA">N/A</td><td>Not requested.</td></tr>
+<tr><td class="id">AYS-4</td><td class="rule">Rejections: reply in App Store Connect; do not resubmit blind</td><td class="st NOTE">NOTE</td><td>A rejected submission stays in UNRESOLVED_ISSUES holding the version; cancel it, re-add subscriptions in the UI, then resubmit.</td></tr>
+<tr><td class="id">AYS-5</td><td class="rule">Appeals</td><td class="st NA">N/A</td><td>Not applicable; the 10 Dec findings are accepted and fixed.</td></tr>
+</tbody></table>
+
+<h2>Residual risks (not blocking)</h2>
+<ul>
+  <li><b>1.2 / anonymous pairing.</b> Body doubling matches two strangers. There is no chat or voice, report is offered before entry, and names are random — but a strict reading could still call it “random or anonymous” pairing. Mitigation is already in place; keep it documented in notes.</li>
+  <li><b>4.7 / “bring your own AI”.</b> Routing the coach through a Puter account inside a WebView is software outside the binary. Disclosed and consented, but 4.7.5 (age identification) is not implemented. Lowest-risk option for 1.0: hide the entry point.</li>
+  <li><b>2.5.19 / dormant code.</b> LiveKit voice and Community screens are compiled but unreachable. Invisible to a reviewer; remove in a later build to be tidy.</li>
+  <li><b>5.1.1(iii) / location key.</b> Declaring Always-and-When-In-Use when only When-In-Use is requested over-declares. Remove the Always key in a later build.</li>
+  <li><b>2.3.9 / review video.</b> Contains a tester's email address on one screen. Not metadata, but re-record with a fictional account when the next recording is made.</li>
+</ul>
+
+<h2>Sign-off</h2>
+<p class="small">This checklist records the state verified on the audit date. Statuses marked ACTION must be cleared and re-verified (three legal URLs returning 200; App Privacy labels showing no tracking) before the submission in App Store Connect is sent.</p>
+<div class="sign">
+  <div>Prepared by</div>
+  <div>Reviewed by (Account Holder)</div>
+  <div>Date cleared for submission</div>
+</div>
+
+<script>
+  // Count statuses from the tables so the summary cannot drift from the rows.
+  const c = { PASS: 0, ACTION: 0, NOTE: 0, VERIFY: 0, NA: 0 };
+  document.querySelectorAll('table.rules td.st').forEach(td => {
+    const k = Array.from(td.classList).find(x => x in c); if (k) c[k]++;
+  });
+  const total = Object.values(c).reduce((a, b) => a + b, 0);
+  const tds = document.querySelectorAll('#counts td');
+  [c.PASS, c.ACTION, c.NOTE, c.VERIFY, c.NA, total].forEach((v, i) => tds[i].textContent = v);
+</script>
+</body>
+</html>
