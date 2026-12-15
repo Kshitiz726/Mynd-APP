@@ -162,10 +162,7 @@ class MotivationCardView extends StatelessWidget {
     }
     final bits = <String>[
       if (l.category != null) l.category!.label.toLowerCase(),
-      if (l.fromMemory)
-        'for where you are right now'
-      else if (l.place != null)
-        'for your day in ${l.place}',
+      if (l.fromMemory) 'for where you are right now',
     ];
     // "for today" rather than a category it did not come from. A line the mood
     // chose carries no category at all, which is the honest answer.

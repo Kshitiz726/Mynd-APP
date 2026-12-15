@@ -30,11 +30,11 @@ same, which is what makes this quick:
 | Section in ASC | Data type | Why it is collected |
 |---|---|---|
 | Contact Info | **Email Address** | Google or Apple sign-in |
-| Contact Info | **Name** | Display name on the profile and on posts |
+| Contact Info | **Name** | Display name on the profile and in focus rooms |
 | Identifiers | **User ID** | The account every other row hangs off |
-| User Content | **Photos or Videos** | Avatars, and pictures attached to a post |
-| User Content | **Other User Content** | Coach messages, posts, comments, notes, tasks |
-| User Content | **Audio Data** | Voice notes, and body doubling audio |
+| User Content | **Photos or Videos** | The profile picture |
+| User Content | **Other User Content** | Coach messages, notes, tasks, goals, memory entries |
+| User Content | **Audio Data** | Voice notes to the coach, transcribed and not kept as audio |
 | Health & Fitness | **Health** | Mood and energy tracking |
 | Purchases | **Purchase History** | The server keeps each account's subscription: plan, status, period end, Apple transaction id |
 
@@ -51,7 +51,7 @@ and the questionnaire disagree.
 
 | Do not tick | Why |
 |---|---|
-| **Precise Location** / **Coarse Location** | The app resolves a town name with `LocationAccuracy.low`, sends the coordinates only to Apple's own geocoder, and uses the result solely to render "for your day in \<town\>". It never enters a request to our server. Under Apple's definition of collect, that is not collected. |
+| **Precise Location** / **Coarse Location** | The app no longer asks for location at all. The geolocator dependency and both `NSLocation*UsageDescription` strings were removed in build 27; no location API is called anywhere. |
 | **Contacts** | Mail is read over IMAP on the device. No address book is uploaded. |
 | **Usage Data**, **Product Interaction**, **Advertising Data** | No analytics, ads or attribution SDK exists in the project. |
 | **Diagnostics**, **Crash Data**, **Performance Data** | No crash or performance SDK exists in the project. |

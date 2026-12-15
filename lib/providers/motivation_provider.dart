@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/services/account_scope.dart';
 import '../core/services/photo_search.dart';
 import '../core/services/quote_search.dart';
-import '../core/services/place_service.dart';
 import '../models/motivation.dart';
 import 'task_provider.dart';
 import '../services/notification_service.dart';
@@ -253,8 +252,6 @@ class MotivationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  String? _place;
-  String? get place => _place;
 
   bool _loaded = false;
 
@@ -287,7 +284,6 @@ class MotivationProvider extends ChangeNotifier {
         ];
       }
       _lastSignature = p.getString(_kSignature);
-      _place = await PlaceService.instance.lastKnown();
       notifyListeners();
     } catch (e) {
       debugPrint('[motivation] load failed: $e');
@@ -376,10 +372,6 @@ class MotivationProvider extends ChangeNotifier {
     notifyListeners();
     try {
       final mood = _mood?.today?.mood ?? _mood?.reading?.mood;
-      // The place belonged to the local-news frame, which is gone. Held at null
-      // so a stale town cannot end up printed under a quotation it has nothing
-      // to do with.
-      _place = null;
       final themes = _themes(mood);
       // Bounded, because the card is holding a loading state open for this.
       //

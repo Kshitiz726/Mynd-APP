@@ -125,7 +125,6 @@ class MotivationLine {
     required this.text,
     required this.at,
     this.category,
-    this.place,
     this.source,
     this.fromMemory = false,
     this.imageUrl,
@@ -167,7 +166,6 @@ class MotivationLine {
     String? text,
     DateTime? at,
     MotivationCategory? category,
-    String? place,
     String? source,
     bool? fromMemory,
     String? imageUrl,
@@ -177,7 +175,6 @@ class MotivationLine {
         text: text ?? this.text,
         at: at ?? this.at,
         category: category ?? this.category,
-        place: place ?? this.place,
         source: source ?? this.source,
         fromMemory: fromMemory ?? this.fromMemory,
         imageUrl: imageUrl ?? this.imageUrl,
@@ -201,8 +198,6 @@ class MotivationLine {
     return h.toRadixString(36);
   }
 
-  /// The town or city the news came from, when there was one.
-  final String? place;
 
   /// The headline this was written against, if any.
   final String? source;
@@ -211,7 +206,6 @@ class MotivationLine {
         'text': text,
         'at': at.toIso8601String(),
         if (category != null) 'category': category!.name,
-        if (place != null) 'place': place,
         if (source != null) 'source': source,
         if (fromMemory) 'fromMemory': true,
         if (imageUrl != null) 'imageUrl': imageUrl,
@@ -222,7 +216,6 @@ class MotivationLine {
         text: j['text'] as String? ?? '',
         at: DateTime.tryParse(j['at'] as String? ?? '') ?? DateTime.now(),
         category: MotivationCategory.byName(j['category'] as String? ?? ''),
-        place: j['place'] as String?,
         source: j['source'] as String?,
         fromMemory: j['fromMemory'] == true,
         imageUrl: j['imageUrl'] as String?,
