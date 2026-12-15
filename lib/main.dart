@@ -26,8 +26,6 @@ import 'providers/agent_provider.dart';
 import 'providers/alerts_provider.dart';
 import 'providers/alarms_provider.dart';
 import 'providers/coach_provider.dart';
-import 'providers/community_provider.dart';
-import 'providers/chat_provider.dart';
 import 'providers/energy_provider.dart';
 import 'providers/focus_provider.dart';
 import 'providers/focus_room_provider.dart';
@@ -343,9 +341,7 @@ class OurMyndApp extends StatelessWidget {
           update: (_, rooms, previous) =>
               (previous ?? FocusProvider())..bindRooms(rooms),
         ),
-        // Backend-backed Community feed + live Focus Rooms (Socket.IO/LiveKit).
-        ChangeNotifierProvider(create: (_) => CommunityProvider()),
-        ChangeNotifierProvider(create: (_) => ChatProvider()),
+        // Live Focus Rooms (Socket.IO) and the alerts badge.
         ChangeNotifierProvider(create: (_) => AlertsProvider()),
         ChangeNotifierProvider(create: (_) => AlarmsProvider()),
         // What the app knows about the user: written by the AI, editable by

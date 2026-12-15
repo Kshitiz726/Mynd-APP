@@ -65,14 +65,11 @@ void main() {
 
     test('report and block are reachable on every surface a reviewer can reach',
         () {
-      // The feed is parked out of the shell (see app_shell.dart), so the post
-      // card is not where this gets tested - it is in the code, and unreachable.
-      // What a reviewer CAN reach is a direct message, a focus room, and a
-      // stranger they were matched with. Those carry live voice, which is the
-      // situation Apple is strictest about, so those are the ones that matter.
+      // The community feed and direct messages no longer exist in the app, so
+      // there is nothing to test there. What a reviewer CAN reach is a focus
+      // room and a stranger they were matched with, and those are the
+      // surfaces that must carry report and block.
       for (final file in [
-        'lib/features/community/community_screen.dart',
-        'lib/features/community/chat_screen.dart',
         'lib/features/focus/focus_room_screen.dart',
         'lib/features/focus/body_doubling_screen.dart',
       ]) {

@@ -260,8 +260,6 @@ class RealtimeService {
   void timerControl(String roomId, String action) =>
       emit('timer_control', {'roomId': roomId, 'action': action}); // pause|resume|end
 
-  void toggleMute(String roomId, bool muted) => emit('toggle_mute', {'roomId': roomId, 'muted': muted});
-  void pttState(String roomId, bool talking) => emit('ptt_state', {'roomId': roomId, 'talking': talking});
   void setState(String roomId, String state) => emit('set_state', {'roomId': roomId, 'state': state});
   void setAmbience(String roomId, String ambience) =>
       emit('set_ambience', {'roomId': roomId, 'ambience': ambience});
@@ -280,42 +278,6 @@ class RealtimeService {
   /// arithmetic no client should be doing for the room.
   void setMusicPlayback(String roomId, bool paused) =>
       emit('set_music_playback', {'roomId': roomId, 'paused': paused});
-  void voiceJoin(String roomId) => emit('voice_join', {'roomId': roomId});
-
-  void watchPost(String postId) => emit('watch_post', {'postId': postId});
-  void unwatchPost(String postId) => emit('unwatch_post', {'postId': postId});
-  void react(String postId, String kind) => emit('new_reaction', {'postId': postId, 'kind': kind});
-
-  // ── Chat ──
-  /// Join the conversation room. Awaits the server ack so the caller knows
-  /// subscription succeeded (and whether membership was rejected).
-  Future<Map<String, dynamic>> openConversation(String id) =>
-      emitAck('open_conversation', {'conversationId': id});
-
-  Future<Map<String, dynamic>> sendMessage(
-    String conversationId,
-    String tempId, {
-    String body = '',
-    String kind = 'text',
-    String? mediaUrl,
-    Map<String, dynamic>? mediaMeta,
-    String? replyToId,
-  }) async {
-    await ensureConnected();
-    final ack = await emitAck('send_message', {
-      'conversationId': conversationId,
-      'clientTempId': tempId,
-      'body': body,
-      'kind': kind,
-      if (mediaUrl != null) 'mediaUrl': mediaUrl,
-      if (mediaMeta != null) 'mediaMeta': mediaMeta,
-      if (replyToId != null) 'replyToId': replyToId,
-    });
-    return ack;
-  }
-
-  void typing(String conversationId, bool isTyping) =>
-      emit('typing', {'conversationId': conversationId, 'isTyping': isTyping});
 
   // ── Listen (server → client) ──
 

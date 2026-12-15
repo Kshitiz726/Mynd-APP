@@ -7,8 +7,6 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/haptics.dart';
 import '../../../core/utils/om_icons.dart';
 import '../../../providers/alerts_provider.dart';
-import '../../../providers/chat_provider.dart';
-import '../../../providers/community_provider.dart';
 import '../../../providers/goal_provider.dart';
 import '../../../providers/nav_provider.dart';
 import '../../../providers/task_provider.dart';
@@ -82,8 +80,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     final nav = context.read<NavProvider>();
     final tasks = context.read<TaskProvider>();
     final goals = context.read<GoalProvider>();
-    final chat = context.read<ChatProvider>();
-    final community = context.read<CommunityProvider>();
     final alerts = context.read<AlertsProvider>();
 
     final groups = <_Group>[];
@@ -124,51 +120,6 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
     }
     if (goalHits.isNotEmpty) {
       groups.add(_Group(label: 'Goals & steps', icon: 'target', color: c.accent, hits: goalHits.take(6).toList()));
-    }
-
-    // ── People & chats ──
-    final chatHits = <_Hit>[];
-    for (final cv in chat.conversations.where((cv) => m(cv.title) || m(cv.lastMessage)).take(5)) {
-      chatHits.add(_Hit(
-        title: cv.title,
-        subtitle: cv.isGroup ? 'group chat' : 'direct message',
-        icon: cv.isGroup ? 'users' : 'user',
-        onTap: () => _go(() {
-          nav.select(AppTab.feed /* community parked */);
-          chat.openChat(
-            id: cv.id,
-            title: cv.title,
-            iconName: cv.isGroup ? (cv.iconName ?? 'users') : 'user',
-            iconColor: cv.iconColor ?? cv.peerColor,
-            isGroup: cv.isGroup,
-          );
-        }),
-      ));
-    }
-    for (final g in [...chat.myGroups, ...chat.suggestedGroups].where((g) => m(g.name)).take(4)) {
-      chatHits.add(_Hit(
-        title: g.name,
-        subtitle: 'group · ${g.membersLabel}',
-        icon: 'users',
-        onTap: () => _go(() => nav.select(AppTab.feed /* community parked */)),
-      ));
-    }
-    if (chatHits.isNotEmpty) {
-      groups.add(_Group(label: 'People & chats', icon: 'message', color: c.flow, hits: chatHits.take(6).toList()));
-    }
-
-    // ── Community posts ──
-    final postHits = <_Hit>[];
-    for (final p in community.posts.where((p) => m(p.body) || m(p.authorName)).take(5)) {
-      postHits.add(_Hit(
-        title: p.body,
-        subtitle: 'post · ${p.authorName}',
-        icon: 'message',
-        onTap: () => _go(() => nav.select(AppTab.feed /* community parked */)),
-      ));
-    }
-    if (postHits.isNotEmpty) {
-      groups.add(_Group(label: 'Community', icon: 'users', color: c.success, hits: postHits));
     }
 
     // ── Notifications & follow requests ──

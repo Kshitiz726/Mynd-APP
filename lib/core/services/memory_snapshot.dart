@@ -1,6 +1,5 @@
 import 'package:intl/intl.dart';
 
-import '../../providers/community_provider.dart';
 import '../../providers/energy_provider.dart';
 import '../../providers/goal_provider.dart';
 import '../../providers/habit_provider.dart';
@@ -20,7 +19,6 @@ String buildMemorySnapshot({
   required GoalProvider goals,
   required HabitProvider habits,
   required EnergyProvider energy,
-  required CommunityProvider community,
   MoodProvider? mood,
   String recentChat = '',
 }) {
@@ -96,19 +94,6 @@ String buildMemorySnapshot({
     if (logged.length >= 3) {
       final trail = logged.map((e) => e.mood.label).join(' → ');
       b.writeln('Their last logged moods, oldest first: $trail.');
-    }
-  }
-
-  // ── What they engage with in the community ──
-  //
-  // Who someone chooses to show up for says as much as their task list does,
-  // so reactions and their own posts both count.
-  final mine = community.posts.where((p) => p.myReactions.isNotEmpty).toList();
-  if (mine.isNotEmpty) {
-    b.writeln('Posts they reacted to:');
-    for (final p in mine.take(6)) {
-      final body = p.body.length > 90 ? '${p.body.substring(0, 90)}…' : p.body;
-      b.writeln('- "$body"${p.tags.isEmpty ? '' : ' [${p.tags.join(', ')}]'}');
     }
   }
 

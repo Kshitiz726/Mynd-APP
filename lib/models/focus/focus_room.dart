@@ -8,7 +8,6 @@ class FocusRoom {
     required this.iconColor,
     required this.liveCount,
     required this.defaultAmbience,
-    required this.livekitRoom,
     this.visibility = 'public',
     this.hostId,
     this.code,
@@ -20,7 +19,6 @@ class FocusRoom {
   final String iconColor;    // hex
   final int liveCount;       // "38 people focusing"
   final String defaultAmbience;
-  final String livekitRoom;
   final String visibility;   // 'public' | 'private'
   final String? hostId;
 
@@ -34,7 +32,7 @@ class FocusRoom {
   /// Returns a copy with an updated live participant count.
   FocusRoom withCount(int count) => FocusRoom(
         id: id, title: title, iconName: iconName, iconColor: iconColor,
-        liveCount: count, defaultAmbience: defaultAmbience, livekitRoom: livekitRoom,
+        liveCount: count, defaultAmbience: defaultAmbience,
         visibility: visibility, hostId: hostId, code: code,
       );
 
@@ -45,7 +43,6 @@ class FocusRoom {
         iconColor: j['icon_color'] as String? ?? '#6366F1',
         liveCount: j['liveCount'] as int? ?? 0,
         defaultAmbience: j['default_ambience'] as String? ?? 'cafe',
-        livekitRoom: j['livekit_room'] as String? ?? '',
         visibility: j['visibility'] as String? ?? 'public',
         hostId: j['host_id'] as String?,
         code: j['code'] as String?,

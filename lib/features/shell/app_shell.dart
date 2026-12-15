@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/alerts_provider.dart';
-import '../../providers/chat_provider.dart';
 import '../../providers/settings_provider.dart';
 import 'widgets/animated_index_stack.dart';
 import '../../providers/feed_provider.dart';
@@ -17,10 +16,7 @@ import '../../widgets/low_stim_filter.dart';
 import '../../widgets/memory_autopilot.dart';
 import '../../widgets/notification_primer.dart';
 import '../../widgets/om_push_drawer.dart';
-// Community and Profile are parked as tabs (see _tabs); imports kept commented
-// so the wiring is one line away when they come back.
-// import '../community/community_screen.dart';
-// import '../profile/profile_screen.dart';
+// Profile is not a tab; it opens from the chat drawer's gear.
 import '../coach/coach_screen.dart';
 import '../coach/widgets/chat_drawer.dart';
 import '../focus/focus_active_screen.dart';
@@ -78,20 +74,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     FeedScreen(),
     ScheduleScreen(),
     FocusTabShell(),
-    // HomeScreen(),      -> its pieces live on Feed and Schedule now
-    // CommunityScreen(),
-    // ProfileScreen(),
   ];
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // Subscribe to live chat app-wide so new messages reach the Chats list and
-    // open conversations instantly, not just after reopening a chat.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.read<ChatProvider>().initRealtime();
       // Wire alerts app-wide so the bell's unread dot is live before the Alerts
       // tab is ever opened (new follow requests / comment alerts arrive over the
       // socket and bump the badge immediately).
@@ -148,7 +138,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     // pill instead of covering everything.
     final rooms = context.watch<FocusRoomProvider>();
     final inFocusRoom = rooms.roomVisible;
-    final inChat = context.watch<ChatProvider>().activeConversationId != null;
     final keyboardUp = MediaQuery.of(context).viewInsets.bottom != 0;
     // A running solo session is immersive too: on the Focus tab the timer owns
     // the screen and the only way out is its own back button (which confirms).
@@ -161,7 +150,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     // Schedule or Focus. The reference design keeps the bar on the chat screen
     // for exactly this reason. The keyboard case below still hides it, which is
     // what was actually costing thumb-room while typing.
-    final hideNav = inFocusRoom || inChat || keyboardUp || inFocusSession;
+    final hideNav = inFocusRoom || keyboardUp || inFocusSession;
 
     return MemoryAutopilot(
       child: FocusInviteListener(
@@ -174,7 +163,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         // being one button away.
         child: OmPushDrawer(
           panel: const ChatDrawer(),
-          dragEnabled: nav.tab == AppTab.coach && !inFocusRoom && !inChat,
+          dragEnabled: nav.tab == AppTab.coach && !inFocusRoom,
           child: Scaffold(
           // The nav bar is glass, and glass needs something behind it. Without
           // extendBody the Scaffold reserves a strip of its own background colour

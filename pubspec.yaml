@@ -54,7 +54,6 @@ dependencies:
   # Realtime backend — Socket.IO client for the Community feed + Focus Rooms
   # (presence, timer sync, chat) and LiveKit for body-doubling voice channels.
   socket_io_client: ^2.0.3+1
-  livekit_client: ^2.3.0
   audioplayers: ^6.1.0
 
   # In-app purchase, because on iOS there is no alternative. Guideline 3.1.1

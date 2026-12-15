@@ -2,21 +2,11 @@
 /// `participant_state` enum.
 enum ParticipantState { active, inactive, muted, needHelp }
 
-/// Mic indicator - the real audio track lives in LiveKit; this is just the
-/// badge the grid renders.
-enum MicState { muted, speaking, ptt }
-
 ParticipantState _stateFrom(String s) => switch (s) {
       'inactive' => ParticipantState.inactive,
       'muted' => ParticipantState.muted,
       'need_help' => ParticipantState.needHelp,
       _ => ParticipantState.active,
-    };
-
-MicState _micFrom(String s) => switch (s) {
-      'speaking' => MicState.speaking,
-      'ptt' => MicState.ptt,
-      _ => MicState.muted,
     };
 
 /// One participant's live state inside a focus room.
@@ -27,7 +17,6 @@ class RoomParticipant {
     required this.initial,
     required this.avatarColor,
     required this.state,
-    required this.micState,
     this.task,
     this.mode,
     this.secondsRemaining,
@@ -39,7 +28,6 @@ class RoomParticipant {
   final String initial;
   final String avatarColor;
   ParticipantState state;
-  MicState micState;
 
   // Session sync ("Finish quarterly report", 25m, ticking).
   String? task;
@@ -55,7 +43,6 @@ class RoomParticipant {
       initial: j['initial'] as String? ?? '?',
       avatarColor: j['avatarColor'] as String? ?? '#6366F1',
       state: _stateFrom(j['state'] as String? ?? 'active'),
-      micState: _micFrom(j['micState'] as String? ?? 'muted'),
       task: session?['task'] as String?,
       mode: session?['mode'] as String?,
       secondsRemaining: session?['secondsRemaining'] as int?,
@@ -66,7 +53,6 @@ class RoomParticipant {
   /// Apply a partial `participant_update` patch in place.
   void applyPatch(Map<String, dynamic> patch) {
     if (patch['state'] != null) state = _stateFrom(patch['state']);
-    if (patch['micState'] != null) micState = _micFrom(patch['micState']);
     final s = patch['session'] as Map<String, dynamic>?;
     if (s != null) {
       task = s['task'] as String? ?? task;

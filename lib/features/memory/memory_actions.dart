@@ -10,7 +10,6 @@ import '../../core/utils/haptics.dart';
 import '../../core/utils/om_icons.dart';
 import '../../core/utils/toast.dart';
 import '../../providers/coach_provider.dart';
-import '../../providers/community_provider.dart';
 import '../../providers/energy_provider.dart';
 import '../../providers/goal_provider.dart';
 import '../../providers/habit_provider.dart';
@@ -59,7 +58,6 @@ String snapshotOf(BuildContext context) {
     goals: context.read<GoalProvider>(),
     habits: context.read<HabitProvider>(),
     energy: context.read<EnergyProvider>(),
-    community: context.read<CommunityProvider>(),
     mood: context.read<MoodProvider>(),
     // What they have actually been saying to the coach, in their own words.
     recentChat: context.read<CoachProvider>().recentTranscript(),

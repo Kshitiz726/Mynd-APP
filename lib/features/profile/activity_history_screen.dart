@@ -8,7 +8,6 @@ import '../../providers/alerts_provider.dart';
 import '../../widgets/om_card.dart';
 import '../../widgets/om_back_button.dart';
 import '../../widgets/om_top_bar.dart';
-import '../notifications/notifications_screen.dart'; // for relativeTime
 
 /// A clean history list of all non-urgent app activity (reminders, mentions, etc.)
 /// that doesn't belong in the primary 'Alerts' tab.
@@ -107,4 +106,21 @@ class ActivityHistoryScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A relative "2m ago / 3h ago / Apr 4" stamp for activity rows.
+///
+/// Lived in the notifications screen until that screen went with the
+/// community feature; this is its only remaining caller.
+String relativeTime(DateTime t) {
+  final d = DateTime.now().difference(t);
+  if (d.inSeconds < 60) return 'just now';
+  if (d.inMinutes < 60) return '${d.inMinutes}m ago';
+  if (d.inHours < 24) return '${d.inHours}h ago';
+  if (d.inDays < 7) return '${d.inDays}d ago';
+  const months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+  return '${months[t.month - 1]} ${t.day}';
 }

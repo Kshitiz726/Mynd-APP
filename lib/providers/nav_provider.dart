@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 ///
 /// Focus and the coach used to be things you *started* from a centre (+) and
 /// opened as full-screen routes; they are first-class destinations now, and the
-/// (+) is gone with them. Community and settings are parked while we focus on
-/// these four: settings still opens from the profile avatar on Home, and the
-/// community screen is left in the codebase, just off the bar (see the
-/// commented entries below).
+/// (+) is gone with them. Settings opens from the chat drawer's gear rather
+/// than a tab. The community feed and direct messages were removed outright:
+/// code that no screen can reach is a dormant feature under App Review
+/// Guideline 2.5.19, and parking it off the bar did not change that.
 ///
 /// Resting icons come from **Lucide** - the one icon family used everywhere
 /// else in the app. The *selected* tab swaps to a solid glyph: an outline that
@@ -43,10 +43,8 @@ enum AppTab {
       label: 'focus',
       icon: Icons.timer_outlined,
       activeIcon: Icons.timer_rounded);
-  // Parked - the screens still exist, they are just off the bar:
-  // today   -> its pieces moved to Feed (quote, do-this-now, mood) and
-  //            Schedule (goals); Profile opens from the chat drawer's gear.
-  // community(label: 'community', icon: Icons.groups_outlined, ...)
+  // today's pieces moved to Feed (quote, do-this-now, mood) and Schedule
+  // (goals); Profile opens from the chat drawer's gear.
 
   const AppTab({required this.label, required this.icon, required this.activeIcon});
 

@@ -8,7 +8,6 @@ import '../core/services/realtime_service.dart';
 import '../core/services/music_title.dart';
 import '../core/utils/music_link.dart';
 import '../models/room_music.dart';
-import '../core/services/voice_service.dart';
 import '../models/focus/focus_room.dart';
 import '../models/focus/room_participant.dart';
 
@@ -218,8 +217,6 @@ class FocusRoomProvider extends ChangeNotifier {
     _minimised = false;
     myElapsedSecs = 0;
     _rt.joinRoom(roomId);
-    _rt.toggleMute(roomId, true); // Explicitly muted by default
-    _rt.voiceJoin(roomId); // request a LiveKit token for body-doubling audio
     _heartbeat = Timer.periodic(const Duration(seconds: 25), (_) => _rt.heartbeat(roomId));
     _startLocalTick();
     notifyListeners();
@@ -244,9 +241,6 @@ class FocusRoomProvider extends ChangeNotifier {
     }
     _heartbeat?.cancel();
     _localTick?.cancel();
-    try {
-      await VoiceService.instance.disconnect();
-    } catch (_) {}
   }
 
   // ── Session / timer ──
@@ -260,21 +254,12 @@ class FocusRoomProvider extends ChangeNotifier {
     if (id != null) _rt.timerControl(id, action);
   }
 
-  // ── Mic / state / ambience ──
-  void toggleMute(bool muted) {
-    final id = activeRoomId;
-    if (id == null) return;
-    VoiceService.instance.setMuted(muted);
-    _rt.toggleMute(id, muted);
-  }
-
-  void setTalking(bool talking) {
-    final id = activeRoomId;
-    if (id == null) return;
-    VoiceService.instance.setTalking(talking);
-    _rt.pttState(id, talking);
-  }
-
+  // ── State / ambience ──
+  //
+  // Rooms have no audio channel. The LiveKit voice chain that once lived here
+  // was never reachable from any screen, and App Review Guideline 2.5.19 does
+  // not allow dormant features in a shipped build, so it is gone rather than
+  // parked.
   void raiseHand() {
     final id = activeRoomId;
     if (id != null) _rt.setState(id, 'need_help');
@@ -361,14 +346,6 @@ class FocusRoomProvider extends ChangeNotifier {
     _rt.on('music_rejected', (d) {
       musicError = d['reason'] as String? ?? 'that is not a Spotify link';
       notifyListeners();
-    });
-
-    // Voice handshake: server replies to voice_join with a LiveKit token.
-    _rt.on('voice_token', (d) {
-      VoiceService.instance.connect(
-        url: d['livekitUrl'] as String,
-        token: d['token'] as String,
-      );
     });
   }
 
