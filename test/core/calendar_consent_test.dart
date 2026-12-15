@@ -73,7 +73,7 @@ void main() {
     // Named, not described. "A third party" is a way of avoiding a
     // disclosure rather than making one.
     expect(find.textContaining(CalendarConsent.provider), findsOneWidget);
-    expect(find.text('Allow'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(find.text('Not now'), findsOneWidget);
   });
 
@@ -101,7 +101,7 @@ void main() {
 
   testWidgets('allowing is remembered, so it is asked once', (tester) async {
     await pumpAndAsk(tester);
-    await tester.tap(find.text('Allow'));
+    await tester.tap(find.text('Continue'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 

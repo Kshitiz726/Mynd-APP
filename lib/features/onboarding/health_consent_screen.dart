@@ -188,7 +188,7 @@ class _HealthConsentScreenState extends State<HealthConsentScreen> {
               child: Column(
                 children: [
                   _Answer(
-                    label: 'yes, use it to help me',
+                    label: 'continue',
                     filled: true,
                     enabled: !_saving,
                     onTap: () => _answer(true),

@@ -85,7 +85,7 @@ class _Primer extends StatelessWidget {
                   gradient: c.brandGradient,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
-                child: const Text('yes, remind me',
+                child: const Text('continue',
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 15.5,

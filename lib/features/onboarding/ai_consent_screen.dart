@@ -191,7 +191,7 @@ class _AiConsentScreenState extends State<AiConsentScreen> {
               child: Column(
                 children: [
                   _Answer(
-                    label: 'agree, open the coach',
+                    label: 'continue',
                     filled: true,
                     enabled: !_saving,
                     onTap: () => _answer(true),

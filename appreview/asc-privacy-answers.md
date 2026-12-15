@@ -36,6 +36,7 @@ same, which is what makes this quick:
 | User Content | **Other User Content** | Coach messages, posts, comments, notes, tasks |
 | User Content | **Audio Data** | Voice notes, and body doubling audio |
 | Health & Fitness | **Health** | Mood and energy tracking |
+| Purchases | **Purchase History** | The server keeps each account's subscription: plan, status, period end, Apple transaction id |
 
 **Health is the one not to skip.** A record of how somebody's mental health is
 going is health data. Filing it under "Usage Data" would understate it, and it
@@ -68,6 +69,13 @@ and the questionnaire disagree.
 `NSUserTrackingUsageDescription` or an App Tracking Transparency prompt, and it
 correctly has neither.
 
+**This is the one that got the app rejected on 10 December 2026.** The
+questionnaire had **Email Address** marked *Used for Tracking: Yes*. Apple then
+looked for an App Tracking Transparency prompt, found none (correctly, there is
+nothing to track), and rejected under 5.1.2(i). Every data type above must say
+*Used for Tracking: **No***. Check each one individually; the per-type answer
+is separate from the top-level tracking question.
+
 ---
 
 ## 5. While you are in there
@@ -83,12 +91,11 @@ Two fields in **App Review Information** that this rejection cycle depends on:
 
 ---
 
-## 6. If you add In-App Purchase
+## 6. In-App Purchase is now live
 
-When 3.1.1 is resolved with StoreKit, revisit:
-
-- **Purchase History** under Identifiers may then need ticking, depending on
-  what the server stores against the account.
-- The manifest gains nothing automatically. If a new required-reason API comes
-  in with the StoreKit work, it has to be added to `NSPrivacyAccessedAPITypes`
-  by hand, or the upload fails with ITMS-91053.
+Since build 24 the app sells OurMynd Pro through StoreKit, and the server
+records each account's subscription (`subscriptions` table: tier, status,
+interval, period end, `apple_original_transaction_id`). That is purchase
+history linked to the user, so **Purchase History** is in the table above and
+in the manifest. Same answers as every other row: linked yes, tracking no,
+App Functionality only.

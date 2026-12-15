@@ -157,7 +157,7 @@ class _CalendarConsentSheet extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _SheetButton(
-                    label: 'Allow',
+                    label: 'Continue',
                     filled: true,
                     onTap: () => Navigator.of(context).pop(true),
                   ),

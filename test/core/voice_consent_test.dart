@@ -65,7 +65,7 @@ void main() {
     // Named, not described. "A third party" is a way of avoiding a
     // disclosure rather than making one.
     expect(find.textContaining(VoiceConsent.provider), findsOneWidget);
-    expect(find.text('Allow'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(find.text('Not now'), findsOneWidget);
   });
 

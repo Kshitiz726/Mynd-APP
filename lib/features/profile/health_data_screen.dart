@@ -198,7 +198,7 @@ class _HealthDataScreenState extends State<HealthDataScreen> {
                       )
                     else
                       _Action(
-                        label: 'give consent',
+                        label: 'continue',
                         icon: LucideIcons.shieldCheck,
                         danger: false,
                         enabled: !_busy,

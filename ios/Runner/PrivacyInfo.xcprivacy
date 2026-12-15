@@ -68,6 +68,22 @@
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
+		<!-- Since build 24 the app sells OurMynd Pro through StoreKit and the
+		     server keeps each account's subscription: plan, status, period end
+		     and the Apple original transaction id. That is purchase history
+		     linked to the user, and App Store Connect has to say the same. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
 
 		<!-- Avatar images, and pictures attached to a post. -->
 		<dict>

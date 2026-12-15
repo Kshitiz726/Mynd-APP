@@ -131,7 +131,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    await tester.tap(find.text('agree, open the coach'));
+    await tester.tap(find.text('continue'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
