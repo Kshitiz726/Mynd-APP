@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/constants/app_spacing.dart';
 import '../../core/constants/legal.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/haptics.dart';
-import '../../core/services/ai/ai_connections.dart';
-import '../../core/services/ai/ai_router.dart';
+import '../../core/services/groq_service.dart';
 import '../../providers/ai_consent_provider.dart';
 import '../../widgets/om_tappable.dart';
 
@@ -67,7 +65,7 @@ class _AiConsentScreenState extends State<AiConsentScreen> {
     // recorded answer, so a deferred sync cannot send anything early.
     // The company named on this very screen is the one recorded, so the record
     // says what was actually agreed to rather than what is active later.
-    final company = AiRouter.instance.activeCompany;
+    const company = GroqService.company;
     final consent = AiConsentProvider.instance;
     if (granted) {
       await consent.grant(source: widget.source, company: company);
@@ -83,16 +81,10 @@ class _AiConsentScreenState extends State<AiConsentScreen> {
     final c = context.omColors;
     final t = Theme.of(context).textTheme;
 
-    // Named, not hardcoded. Naming the recipient is the thing 5.1.2(i) asks
-    // for, so the moment somebody connects their own Claude or Gemini account
-    // a screen still saying "Groq" stops being true. Watched, so switching
-    // provider in Settings rewrites this screen rather than leaving it stale.
-    //
-    // Reads the *effective* provider: a chosen provider that is not connected
-    // falls back to the built-in one, and naming a provider the fallback
-    // quietly bypassed would be worse than naming none at all.
-    context.watch<AiConnections>();
-    final company = AiRouter.instance.activeCompany;
+    // Naming the recipient is the thing 5.1.2(i) asks for. There is exactly
+    // one, and it is read from the same constant the consent record stores,
+    // so this screen cannot drift from what was agreed to.
+    const company = GroqService.company;
 
     return Scaffold(
       backgroundColor: c.bg,

@@ -14,6 +14,14 @@ import 'api_config.dart';
 ///     work like memory summarisation, where streaming adds no value.
 class GroqService {
   GroqService._();
+
+  /// Who a coach turn is sent to, as the consent screen has to name it.
+  ///
+  /// Guideline 5.1.2(i) asks the app to specify the recipient. There used to
+  /// be a provider picker that could route a turn to Anthropic or Google
+  /// through a Puter account; it is gone, so the recipient is a constant.
+  static const company = 'Groq';
+
   static final GroqService instance = GroqService._();
 
   // ─── Config ───────────────────────────────────────────────────────────────

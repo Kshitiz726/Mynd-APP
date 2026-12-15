@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:ourmynd/core/services/ai/ai_connections.dart';
 import 'package:ourmynd/core/theme/app_theme.dart';
 import 'package:ourmynd/features/coach/coach_screen.dart';
 import 'package:ourmynd/features/onboarding/ai_consent_screen.dart';
@@ -52,7 +51,6 @@ void main() {
           ChangeNotifierProvider(create: (_) => PremiumProvider()),
           ChangeNotifierProvider.value(value: HealthConsentProvider.instance),
           ChangeNotifierProvider.value(value: AiConsentProvider.instance),
-          ChangeNotifierProvider.value(value: AiConnections.instance),
         ],
         child: MaterialApp(
           theme: AppTheme.light(),

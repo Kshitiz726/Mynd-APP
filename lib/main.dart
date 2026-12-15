@@ -33,7 +33,6 @@ import 'providers/goal_provider.dart';
 import 'providers/habit_provider.dart';
 import 'providers/health_consent_provider.dart';
 import 'providers/ai_consent_provider.dart';
-import 'core/services/ai/ai_connections.dart';
 import 'providers/memory_provider.dart';
 import 'providers/calendar_provider.dart';
 import 'providers/motivation_provider.dart';
@@ -52,8 +51,8 @@ import 'core/services/soul_service.dart';
 import 'core/services/mail_watch.dart';
 import 'core/services/server_directory.dart';
 
-/// Root navigator key - lets the app-wide [PuterHost] present Puter's one-time
-/// sign-in popup over whatever screen is showing.
+/// Root navigator key - lets the app-wide [PuterHost] present a window the
+/// bridge page opens, over whatever screen is showing.
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Demo mode - enable with `--dart-define=OURMYND_DEMO=true`.
@@ -121,7 +120,6 @@ void main() async {
   // straight after the session is restored, below.
   await _bootStep('health consent', HealthConsentProvider.instance.loadCached);
   await _bootStep('ai consent', AiConsentProvider.instance.loadCached);
-  await _bootStep('ai connections', AiConnections.instance.load);
 
   // Which server this launch talks to, before anything talks to one.
   //
@@ -322,10 +320,6 @@ class OurMyndApp extends StatelessWidget {
         // static code, and both must see one answer. See AiConsentProvider.
         ChangeNotifierProvider<AiConsentProvider>.value(
           value: AiConsentProvider.instance,
-        ),
-        // Which provider the coach talks through, and whether it is connected.
-        ChangeNotifierProvider<AiConnections>.value(
-          value: AiConnections.instance,
         ),
         // Declared before FocusProvider, which proxies onto it.
         ChangeNotifierProvider(create: (_) => FocusRoomProvider()),

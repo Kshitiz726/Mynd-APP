@@ -7,9 +7,9 @@ import '../core/utils/test_mode.dart';
 /// Invisible, app-lifetime WebView that hosts Puter.js for [PuterService].
 ///
 /// Mounted once (in `main.dart`'s MaterialApp builder) so the JS bridge stays
-/// alive across all routes. Kept 1×1 and off-screen - it never shows UI except
-/// the one-time Puter sign-in popup, which is presented full-screen via
-/// [navigatorKey] when `puter.auth` opens a window.
+/// alive across all routes. Kept 1×1 and off-screen. It does mic capture and
+/// text to speech, nothing else: there is no Puter account, chat or model
+/// picker in the app any more.
 class PuterHost extends StatefulWidget {
   const PuterHost({super.key, required this.navigatorKey});
 
@@ -37,8 +37,7 @@ class _PuterHostState extends State<PuterHost> {
   // widget rebuilding/disposing and never collides across two app instances.
   bool _ready = false;
 
-  // Shared WebView environment lives on PuterService so the Connect screen reuses
-  // it (same session/storage → the Puter token is visible to the bridge).
+  // Shared WebView environment lives on PuterService so it survives rebuilds.
   WebViewEnvironment? get _env => PuterService.instance.env;
 
   @override
@@ -103,17 +102,14 @@ class _PuterHostState extends State<PuterHost> {
     );
   }
 
-  /// Puter's first-time sign-in opens a window - present it full-screen so the
-  /// user can authenticate once (token is cached by the WebView afterwards).
+  /// If the page ever tries to open a window, show it rather than swallow it.
   /// Returns `true` SYNCHRONOUSLY so the native WebView doesn't stall waiting on
   /// the dialog lifecycle (awaiting the push froze the bridge on Windows).
   ///
-  /// This should not fire during a normal sign-in, and if it does, the sign-in
-  /// will not work. The opener here is the 1x1 IgnorePointer surface above: a
-  /// suspended opener cannot drive a popup, so the pushed route paints blank and
-  /// `puter.auth.signIn()` rejects. Sign-in belongs to PuterConnectScreen, whose
-  /// opener is a visible, full-size WebView. Kept only as a fallback that fails
-  /// visibly rather than silently.
+  /// Nothing in the app asks for this any more: the bridge only records the
+  /// mic and plays speech. It is kept so that, should Puter.js ever demand a
+  /// sign-in for text to speech, the failure is visible on screen and gets
+  /// reported, instead of a silent reply that never plays.
   Future<bool> _openAuthPopup(
     InAppWebViewController controller,
     CreateWindowAction action,

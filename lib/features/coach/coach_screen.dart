@@ -25,9 +25,7 @@ import '../../widgets/om_push_drawer.dart';
 import '../../widgets/om_tappable.dart';
 import '../onboarding/health_consent_screen.dart';
 import '../onboarding/ai_consent_screen.dart';
-import '../../core/services/ai/ai_connections.dart';
-import '../../core/services/ai/ai_router.dart';
-import '../profile/widgets/ai_connect_sheet.dart';
+import '../../core/services/groq_service.dart';
 import 'agent_picker_screen.dart';
 import 'widgets/email_approval_sheet.dart';
 import '../../core/services/email_approval.dart';
@@ -207,12 +205,10 @@ class _CoachScreenState extends State<CoachScreen> {
     // account at all. The answer is recorded on the device and synced after, so
     // there is no longer any such thing as a moment it cannot be answered.
     final ai = context.watch<AiConsentProvider>();
-    // Asked again when the recipient changes, not only when nobody has
-    // answered. Agreement is to a named company: somebody who said yes while
-    // the built-in model was answering has not agreed to their words going to
-    // Anthropic through Puter, and 5.1.2(i) is explicit that the app has to
-    // specify who the data is sent to.
-    if (ai.mustAsk || ai.needsReconsentFor(AiRouter.instance.activeCompany)) {
+    // Asked again if the recipient ever changes, not only when nobody has
+    // answered. Agreement is to a named company, because 5.1.2(i) is explicit
+    // that the app has to specify who the data is sent to.
+    if (ai.mustAsk || ai.needsReconsentFor(GroqService.company)) {
       return AiConsentScreen(onDecided: (_) {});
     }
     if (ai.declined) {
@@ -480,7 +476,6 @@ class _CoachScreenState extends State<CoachScreen> {
                           ),
                           const SizedBox(height: 10),
                         ],
-                        const _ProviderConnectBanner(),
                         _CoachInput(controller: _controller, onSend: _send),
                       ],
                     ],
@@ -1468,63 +1463,3 @@ class _CoachNeedsAiConsent extends StatelessWidget {
   }
 }
 
-/// Sits above the composer when the chosen provider has no key yet.
-///
-/// Deliberately not a wall. The router falls back to the built-in provider, so
-/// the coach still answers; what is wrong is only that it is not answering the
-/// way they asked it to. Blocking the conversation over that would punish them
-/// for a setting, so this states the situation in one line and offers the fix
-/// right where they noticed it.
-///
-/// It disappears by itself the moment the key lands, because it watches the
-/// connection rather than holding its own copy of the answer.
-class _ProviderConnectBanner extends StatelessWidget {
-  const _ProviderConnectBanner();
-
-  @override
-  Widget build(BuildContext context) {
-    final conn = context.watch<AiConnections>();
-    if (!conn.selectedNeedsConnection) return const SizedBox.shrink();
-
-    final c = context.omColors;
-    final t = Theme.of(context).textTheme;
-    final p = conn.selected;
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: OmTappable(
-        onTap: () {
-          Haptics.light();
-          AiConnectSheet.open(context, p);
-        },
-        feedback: OmTapFeedback.none,
-        pressedScale: 0.99,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(
-            color: c.surfaceAlt,
-            borderRadius: BorderRadius.circular(AppRadius.control),
-            border: Border.all(color: c.border.withValues(alpha: 0.6)),
-          ),
-          child: Row(
-            children: [
-              Icon(OmIcons.byName('sparkles'), size: 17, color: c.primary),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  '${p.label} is selected but not connected, so the built in '
-                  'model is replying for now.',
-                  style: t.bodySmall?.copyWith(color: c.text2, height: 1.35),
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text('Connect',
-                  style: t.labelLarge?.copyWith(
-                      color: c.primary, fontWeight: FontWeight.w700)),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}

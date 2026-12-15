@@ -7,8 +7,7 @@ import '../../core/constants/legal.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/haptics.dart';
 import '../../core/utils/toast.dart';
-import '../../core/services/ai/ai_connections.dart';
-import '../../core/services/ai/ai_router.dart';
+import '../../core/services/groq_service.dart';
 import '../../providers/ai_consent_provider.dart';
 import '../../widgets/om_back_button.dart';
 import '../../widgets/om_tappable.dart';
@@ -97,10 +96,9 @@ class _AiDataScreenState extends State<AiDataScreen> {
     final t = Theme.of(context).textTheme;
     final consent = context.watch<AiConsentProvider>();
     final granted = consent.granted;
-    // Named dynamically: this screen is where somebody checks who their
-    // words go to, so it must say whoever that currently is.
-    context.watch<AiConnections>();
-    final company = AiRouter.instance.activeCompany;
+    // This screen is where somebody checks who their words go to, so it
+    // reads the same constant the consent screen named.
+    const company = GroqService.company;
 
     return Scaffold(
       backgroundColor: c.bg,

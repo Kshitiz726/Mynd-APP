@@ -14,8 +14,6 @@ import '../core/services/coach_memory_service.dart';
 import '../core/services/coach_prompt_builder.dart';
 import '../core/services/feed_instructions_service.dart';
 import '../core/services/groq_service.dart';
-import '../core/services/ai/ai_router.dart';
-import '../core/services/ai/chat_backend.dart';
 import '../core/services/email_approval.dart';
 import '../core/services/email_intent.dart';
 import '../core/services/mail_service.dart';
@@ -580,49 +578,43 @@ class CoachProvider extends ChangeNotifier {
     //
     // Checked here rather than in the UI because the counter this replaced
     // lived in SharedPreferences and reset with app data.
-    // Only the built-in provider is metered, and that is what the cap is
-    // for: it rations OUR inference bill. Somebody who has connected their
-    // own Claude or Gemini account is paying their provider directly, so
-    // spending one of our free weekly turns would cap a conversation we are
-    // not paying for, and then tell them "Pro raises the limit" when Pro
-    // would change nothing about it.
-    if (AiRouter.instance.effective == AiProvider.groq) {
-      try {
-        final turn = await ApiClient.instance.spendCoachTurn();
-        _remainingToday = turn.remaining;
-        _usedThisWeek = turn.used ?? _usedThisWeek;
-        _weeklyLimit = turn.limit;
-        _limitReached = false;
-      } on CoachTurnRefused {
-        // Out of turns for today.
-        //
-        // The user's own message STAYS. Removing it was the old behaviour and it
-        // was the worst possible answer: you typed a sentence, pressed send, and
-        // watched it disappear with nothing said. That is indistinguishable from
-        // the app being broken, and it is why this was reported as "the chat
-        // doesn't work" rather than as "I ran out of messages". Words somebody
-        // typed are theirs; the app does not get to take them back.
-        //
-        // Only the empty placeholder is replaced, with the reason, so the answer
-        // is in the conversation where they are already looking rather than
-        // depending on a banner elsewhere on the screen rendering correctly.
-        debugPrint('[coach] turn refused: out of free messages for today');
-        assistantMsg
-          ..isStreaming = false
-          ..text = "That's this week's messages used up. They reset "
-              '${_resetsAtPhrase()}, or Pro raises the limit.';
-        _limitReached = true;
-        _remainingToday = 0;
-        _isLoading = false;
-        notifyListeners();
-        _turnDone?.complete('');
-        _turnDone = null;
-        return;
-      } catch (_) {
-        // Server unreachable. Allowed through: refusing to coach someone because
-        // the meter is down is worse than the occasional uncounted turn, and the
-        // count is reconciled on the next successful call.
-      }
+    // The cap rations our inference bill: every coach turn goes through our
+    // own server to Groq, and nothing else.
+    try {
+      final turn = await ApiClient.instance.spendCoachTurn();
+      _remainingToday = turn.remaining;
+      _usedThisWeek = turn.used ?? _usedThisWeek;
+      _weeklyLimit = turn.limit;
+      _limitReached = false;
+    } on CoachTurnRefused {
+      // Out of turns for today.
+      //
+      // The user's own message STAYS. Removing it was the old behaviour and it
+      // was the worst possible answer: you typed a sentence, pressed send, and
+      // watched it disappear with nothing said. That is indistinguishable from
+      // the app being broken, and it is why this was reported as "the chat
+      // doesn't work" rather than as "I ran out of messages". Words somebody
+      // typed are theirs; the app does not get to take them back.
+      //
+      // Only the empty placeholder is replaced, with the reason, so the answer
+      // is in the conversation where they are already looking rather than
+      // depending on a banner elsewhere on the screen rendering correctly.
+      debugPrint('[coach] turn refused: out of free messages for today');
+      assistantMsg
+        ..isStreaming = false
+        ..text = "That's this week's messages used up. They reset "
+            '${_resetsAtPhrase()}, or Pro raises the limit.';
+      _limitReached = true;
+      _remainingToday = 0;
+      _isLoading = false;
+      notifyListeners();
+      _turnDone?.complete('');
+      _turnDone = null;
+      return;
+    } catch (_) {
+      // Server unreachable. Allowed through: refusing to coach someone because
+      // the meter is down is worse than the occasional uncounted turn, and the
+      // count is reconciled on the next successful call.
     }
 
     try {
@@ -684,9 +676,8 @@ class CoachProvider extends ChangeNotifier {
       // untouched. The app's other model work (feed, goals, mood, memory,
       // soul, brain dump) deliberately does NOT come through here: it stays
       // on GroqService.extract on our own unmetered route, because those are
-      // internals tuned against that model and nobody agreed to spend their
-      // personal Claude quota re-ranking a feed.
-      final stream = AiRouter.instance.streamCompletion(messages);
+      // internals tuned against that model, not the user talking to the coach.
+      final stream = GroqService.instance.streamCompletion(messages);
       _streamSub = stream.listen(
         (chunk) {
           // The prompt forbids dashes; this is the belt to that braces. Models
@@ -704,12 +695,7 @@ class CoachProvider extends ChangeNotifier {
             assistantMsg.text = e is CoachLimitException
                 ? "That's this week's messages used up. They reset "
                     '${_resetsAtPhrase()}, or Pro raises the limit.'
-                // A connected provider's own words. "Anthropic rejected your
-                // key" tells somebody what to do; the generic wording tells
-                // them only that something broke.
-                : e is ChatBackendException
-                    ? e.message
-                    : "That didn't go through: ${_explain(e)}";
+                : "That didn't go through: ${_explain(e)}";
             if (e is CoachLimitException) {
               _limitReached = true;
               _remainingToday = 0;
