@@ -17,15 +17,15 @@
   .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 2px 6px; margin: 3px 0; font-size: 7.8pt; }
 </style></head><body>
 <h1>Actions before resubmission</h1>
-<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 17:45 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 18:00 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
 
 <table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td>App Privacy labels: eight types, all “tracking: No”, Purchase&nbsp;History added, published. Reported done by you 16 Dec 17:30 UTC; the API cannot confirm it, a screenshot can</td><td>5.1.2(i), the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st DONE">DONE</td></tr>
 <tr><td>2</td><td>Draft submission complete: version 1.0 (build 28) added by API at 17:45 UTC; three items, unsubmitted</td><td>Submission mechanics</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
-<tr><td>3</td><td>Redeploy ourmynd.com from the 16 Dec privacy policy. Live page is still the 23 Nov text; the site source and Vercel access are not in this repo, so this is yours</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>3</td><td>ourmynd.com/privacy serves the 16 Dec policy: verified live at 18:00 UTC, 200, “Gmail” present, no “LiveKit” or “Puter”</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st DONE">DONE</td></tr>
 <tr><td>4</td><td>Device check of the voice coach on build 28</td><td>4.7, 5.1.1 (no third-party sign-in)</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
-<tr><td>5</td><td>Push the local commits</td><td>Housekeeping</td><td>Developer, on your word</td><td class="st USER">WAITING</td></tr>
-<tr><td>6</td><td>Submit: gates, add version 1.0 to the draft, submit, confirm state</td><td>All</td><td>Engineering, after 1 to 4</td><td class="st DONE">READY</td></tr>
+<tr><td>5</td><td>Branch pushed to GitHub on your word, 16 Dec 17:52 UTC; remote matches local</td><td>Housekeeping</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
+<tr><td>6</td><td>Submit: final gates, submit the three-item draft, confirm state</td><td>All</td><td>Engineering, after item 4</td><td class="st DONE">READY</td></tr>
 </tbody></table>
 
 <h2>1 · App Privacy labels (5.1.2(i)), done</h2>
@@ -42,11 +42,11 @@
 <li>Glance at the draft in App Store Connect: it should list version 1.0, OurMynd Pro Monthly and OurMynd Pro Yearly. Do not press Submit yourself; item 3 must land first.</li>
 </ol>
 
-<h2>3 · Privacy policy on ourmynd.com</h2>
+<h2>3 · Privacy policy on ourmynd.com, done</h2>
 <ol>
-<li>Checked 17:30 UTC: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all return 200, but the live privacy page is still dated <b>23 November 2026</b>: it mentions LiveKit once and Puter twice. Both are false for build 28 and a reviewer reads this page first.</li>
+<li>Deployed by you and verified at 18:00 UTC: <code>/privacy</code> (30.4 KB), <code>/terms</code> and <code>/support</code> all return 200 from Vercel, cache cleared (fresh fetch and cached fetch agree). The live privacy page is dated <b>16 December 2026</b>, names Gmail, the calendar and the profile picture, and no longer mentions LiveKit or Puter.</li>
 <li>5.1.1(i) audit of the policy against the binary found three flows it never mentioned: the <b>profile picture</b> (uploaded to our server), the <b>phone calendar</b> (read on device, titles sent to Groq when you ask about your day) and the optional <b>Gmail connection</b> (app password in the keychain, inbox read on device, sent to Groq for that reply, mail sent as you). <code>appreview/privacy.html</code> now dated <b>16 December 2026</b> adds all three to sections 2, 3, 4, 6 and 8, plus a “What we do not collect” statement: no location, no cross-app tracking, no ad identifier, no analytics or crash SDK.</li>
-<li>Deploy that file to the Vercel project as <code>/privacy</code>. The privacy and terms pages are not built from this repo (<code>website/</code> has no privacy.html) and this machine holds no Vercel login, so the deploy is yours: replace the page in the site project, redeploy, and purge the cache if the old text persists. Terms and Support are unchanged. Done when the live page says “Last updated: 16 December 2026” and contains “Gmail” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
+<li>The policy was pushed to GitHub (branch <code>home-ui-polish</code>, commit <code>2a6dd67</code>) and deployed from your own setup. Terms and Support are unchanged. The same three checks run again at submit time.</li>
 </ol>
 
 <h2>4 · Voice coach on a phone (build 28)</h2>
@@ -55,14 +55,14 @@
 <li>A tester opens Chat → voice coach → taps to talk → says anything → the reply is read aloud, with <b>no</b> “Sign in to Puter” or any other prompt. Report yes or no.</li>
 </ol>
 
-<h2>5 · Push</h2>
-<ol><li>Eleven commits on <code>home-ui-polish</code> since 15 Dec are local only (build 26 through 28, the privacy policy, docs). Nothing goes to the remote until you say yes.</li></ol>
+<h2>5 · Push, done</h2>
+<ol><li>Fifteen commits on <code>home-ui-polish</code> since 15 Dec pushed after a secret-pattern scan of the diff (builds 26 to 28, the three guideline fixes, the policy, docs). This sheet’s own update is the one commit that follows.</li></ol>
 
 <h2>6 · Submit sequence, run on the word “submit”</h2>
 <ol>
-<li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 16 December text.</li>
+<li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 16 December text (passing as of 18:00 UTC; re-run at submit).</li>
 <li>Gate: draft <code>3f161e25</code> holds version 1.0 and the two subscriptions (done); Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). </li>
 <li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
 </ol>
-<div class="box"><b>Order:</b> 3 → 4 → “submit”. Item 3 is the only thing left that a reviewer would reject on sight; items 1 and 2 are done. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
+<div class="box"><b>Order:</b> 4 → “submit”. Items 1, 2, 3 and 5 are done. Nothing a reviewer would reject on sight remains; the voice-coach check is the last confirmation before the word “submit”. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
 </body></html>
