@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-import '../core/services/puter_service.dart';
+import '../core/services/voice_bridge_service.dart';
 import '../core/utils/test_mode.dart';
 
 /// Invisible, app-lifetime WebView that hosts the local recorder page for
-/// [PuterService].
+/// [VoiceBridgeService].
 ///
 /// Mounted once (in `main.dart`'s MaterialApp builder) so the bridge stays
 /// alive across all routes. Kept 1×1 and off-screen. It records the mic and
 /// nothing else: the page is served from the app's own assets, loads no
 /// remote script, and has no way to open a window.
-class PuterHost extends StatefulWidget {
-  const PuterHost({super.key});
+class VoiceBridgeHost extends StatefulWidget {
+  const VoiceBridgeHost({super.key});
 
   @override
-  State<PuterHost> createState() => _PuterHostState();
+  State<VoiceBridgeHost> createState() => _VoiceBridgeHostState();
 }
 
-class _PuterHostState extends State<PuterHost> {
+class _VoiceBridgeHostState extends State<VoiceBridgeHost> {
   static final _settings = InAppWebViewSettings(
     javaScriptEnabled: true,
     // Let getUserMedia() capture the mic without a tap inside the page.
@@ -30,12 +30,12 @@ class _PuterHostState extends State<PuterHost> {
 
   // The bridge is served over the loopback interface - a SECURE CONTEXT, required for
   // navigator.mediaDevices.getUserMedia (mic). The server itself is owned by the
-  // app-lifetime [PuterService] (on an ephemeral port) so it survives this
+  // app-lifetime [VoiceBridgeService] (on an ephemeral port) so it survives this
   // widget rebuilding/disposing and never collides across two app instances.
   bool _ready = false;
 
-  // Shared WebView environment lives on PuterService so it survives rebuilds.
-  WebViewEnvironment? get _env => PuterService.instance.env;
+  // Shared WebView environment lives on VoiceBridgeService so it survives rebuilds.
+  WebViewEnvironment? get _env => VoiceBridgeService.instance.env;
 
   @override
   void initState() {
@@ -49,14 +49,14 @@ class _PuterHostState extends State<PuterHost> {
   }
 
   Future<void> _boot() async {
-    await PuterService.instance.ensureEnv();
-    await PuterService.instance.ensureServer();
+    await VoiceBridgeService.instance.ensureEnv();
+    await VoiceBridgeService.instance.ensureServer();
     if (mounted) setState(() => _ready = true);
   }
 
   @override
   void dispose() {
-    // The asset server is app-lifetime (owned by PuterService) - don't close it.
+    // The asset server is app-lifetime (owned by VoiceBridgeService) - don't close it.
     super.dispose();
   }
 
@@ -85,14 +85,14 @@ class _PuterHostState extends State<PuterHost> {
             : InAppWebView(
                 webViewEnvironment: _env,
                 initialUrlRequest:
-                    URLRequest(url: WebUri('http://localhost:${PuterService.instance.serverPort}/bridge.html')),
+                    URLRequest(url: WebUri('http://localhost:${VoiceBridgeService.instance.serverPort}/bridge.html')),
                 initialSettings: _settings,
-                onWebViewCreated: PuterService.instance.attachController,
+                onWebViewCreated: VoiceBridgeService.instance.attachController,
                 onPermissionRequest: (controller, request) async => PermissionResponse(
                   resources: request.resources,
                   action: PermissionResponseAction.GRANT,
                 ),
-                onConsoleMessage: (_, msg) => debugPrint('[puter:js] ${msg.message}'),
+                onConsoleMessage: (_, msg) => debugPrint('[voice:js] ${msg.message}'),
               ),
       ),
     );

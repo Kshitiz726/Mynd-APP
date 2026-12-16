@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'groq_service.dart';
-import 'puter_service.dart';
+import 'voice_bridge_service.dart';
 
-/// Voice input, the reliable way: capture the mic in the Puter bridge WebView,
+/// Voice input, the reliable way: capture the mic in the voice bridge WebView,
 /// then transcribe the clip with Groq Whisper.
 ///
 /// On-device recognisers (`speech_to_text`) simply are not present on most
 /// Android emulators, which is why "talk to Mynd" kept saying "didn't catch
-/// that": the recogniser errored the instant it started. And Puter's own
+/// that": the recogniser errored the instant it started. And a web SDK's own
 /// speech-to-text is not dependable. The bridge WebView already records audio
 /// (a secure localhost context with the mic granted), so we reuse it purely as
 /// a recorder and send the bytes to Groq's Whisper endpoint, which transcribes
@@ -24,7 +24,7 @@ class SpeechService {
   SpeechService._();
   static final SpeechService instance = SpeechService._();
 
-  final PuterService _puter = PuterService.instance;
+  final VoiceBridgeService _bridge = VoiceBridgeService.instance;
   bool _recording = false;
   StreamSubscription<double>? _levelSub;
 
@@ -101,12 +101,12 @@ class SpeechService {
       await _levelSub?.cancel();
       _peak = 0;
       _meterWorked = false;
-      _levelSub = _puter.voiceLevel.listen((l) {
+      _levelSub = _bridge.voiceLevel.listen((l) {
         if (l > 0) _meterWorked = true;
         _peak = math.max(_peak, l);
         onLevel?.call(l);
       });
-      await _puter.startCapture();
+      await _bridge.startCapture();
       _recording = true;
       return true;
     } catch (e) {
@@ -127,7 +127,7 @@ class SpeechService {
     await _levelSub?.cancel();
     _levelSub = null;
     try {
-      final bytes = await _puter.stopCapture();
+      final bytes = await _bridge.stopCapture();
       debugPrint('[voice] captured ${bytes.length} bytes, peak=$_peak');
 
       // Nothing worth sending: an empty or truncated clip.
@@ -184,6 +184,6 @@ class SpeechService {
     _recording = false;
     await _levelSub?.cancel();
     _levelSub = null;
-    _puter.cancelCapture();
+    _bridge.cancelCapture();
   }
 }

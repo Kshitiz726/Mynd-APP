@@ -22,8 +22,8 @@ dependencies:
   # Groq API — HTTP client for streaming SSE chat completions + REST backend.
   http: ^1.2.2
 
-  # Embedded WebView (Android/iOS/macOS/Windows) — hosts Puter.js so the coach's
-  # AI chat + text-to-speech run inside the native app via a JS bridge.
+  # Embedded WebView (Android/iOS/macOS/Windows): serves the app's own local
+  # recorder page for the voice coach. Nothing third-party is loaded in it.
   flutter_inappwebview: ^6.1.5
 
   # The runtime microphone grant. RECORD_AUDIO is declared in the manifest, but
@@ -114,7 +114,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/audio/
-    - assets/puter/
+    - assets/voice_bridge/
     # The agent renders. No longer drawn by the app: OmCharacter paints the
     # same creature as paths, which is what let it start moving its arms
     # instead of sliding a picture up and down. These are kept as the design

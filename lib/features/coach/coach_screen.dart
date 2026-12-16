@@ -235,7 +235,7 @@ class _CoachScreenState extends State<CoachScreen> {
               premium: context.watch<PremiumProvider>().isPremium)))
       ..setPreferredName(memory.preferredName);
 
-    // Straight to the chat. This used to sit behind a Puter sign-in wall, which
+    // Straight to the chat. This used to sit behind a third-party sign-in wall, which
     // meant the coach - the thing the app is for - was unreachable until you
     // registered with a third party. The turn is authenticated and metered by
     // our own server now, so being signed in to OurMynd is the only account
@@ -568,7 +568,7 @@ class _DrawerButton extends StatelessWidget {
 
 /// The line under "Mynd".
 ///
-/// This was a model picker: eight Puter model names in a sheet, chosen on the
+/// This was a model picker: eight third-party model names in a sheet, chosen on the
 /// device. The coach runs on Groq through our own server now, which picks the
 /// model itself, so a picker here would offer a choice that changes nothing.
 /// What it said about availability was the useful half, so that is what stays.

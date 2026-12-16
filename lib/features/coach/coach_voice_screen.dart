@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/services/puter_service.dart';
+import '../../core/services/voice_bridge_service.dart';
 import '../../core/services/speech_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/haptics.dart';
@@ -14,9 +14,10 @@ import '../../widgets/om_back_button.dart';
 
 /// Hands-free "talk to Mynd", the way ChatGPT voice works.
 ///
-/// Tap once to start; it listens, and when you pause it transcribes on-device
-/// (recorded in the Puter bridge → Groq Whisper), answers through the same Puter
-/// chat the typed coach uses, speaks the reply back (Puter neural `txt2speech`),
+/// Tap once to start; it listens, and when you pause it transcribes the clip
+/// (recorded in the voice bridge, sent to Groq Whisper through our server),
+/// answers through the same coach route the typed coach uses, speaks the reply
+/// back with the device's own synthesizer,
 /// and then listens again on its own. No button between turns. Tap the orb any
 /// time to stop. The orb breathes, ripples, and swells with your voice; each
 /// phase is punctuated with haptics; the text of every turn also lands in the
@@ -34,7 +35,7 @@ enum _Phase { idle, listening, thinking, speaking }
 class _CoachVoiceScreenState extends State<CoachVoiceScreen>
     with TickerProviderStateMixin {
   final _stt = SpeechService.instance;
-  final _puter = PuterService.instance;
+  final _bridge = VoiceBridgeService.instance;
 
   late final AnimationController _breathe;
   late final AnimationController _ripple;
@@ -91,8 +92,8 @@ class _CoachVoiceScreenState extends State<CoachVoiceScreen>
     _breathe.dispose();
     _ripple.dispose();
     _stt.cancel();
-    _puter.stopSpeaking();
-    _puter.resetVoice();
+    _bridge.stopSpeaking();
+    _bridge.resetVoice();
     super.dispose();
   }
 
@@ -111,7 +112,7 @@ class _CoachVoiceScreenState extends State<CoachVoiceScreen>
     _turnEnding = true;
     _highlightTimer?.cancel();
     _stt.cancel();
-    _puter.stopSpeaking();
+    _bridge.stopSpeaking();
     if (mounted) {
       setState(() {
         _phase = _Phase.idle;
@@ -233,7 +234,7 @@ class _CoachVoiceScreenState extends State<CoachVoiceScreen>
       _phase = _Phase.speaking;
     });
     _startHighlighting(reply);
-    await _puter.speak(reply);
+    await _bridge.speak(reply);
     _highlightTimer?.cancel();
     if (!mounted || !_active) return;
     _listen(); // hands-free: straight back to listening

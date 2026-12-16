@@ -8,28 +8,29 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 /// Voice-session lifecycle, surfaced to the talk UI for its orb animation.
-enum PuterVoiceState { idle, listening, transcribing, thinking, speaking }
+enum VoiceState { idle, listening, transcribing, thinking, speaking }
 
 /// Voice plumbing for the coach: a local recorder page in a WebView, and the
 /// device's own speech synthesizer.
 ///
-/// The name is historical. This used to host Puter.js for chat, a model
-/// picker and text to speech; all three are gone. Puter.js is no longer
-/// loaded at all: an unauthenticated `txt2speech` call opens Puter's sign-in
-/// window, which would have put a third-party account prompt in front of the
-/// voice coach the first time a reviewer used it (Guideline 4.7, 5.1.1).
+/// This WebView used to host a third-party JavaScript SDK for chat, a model
+/// picker and text to speech; all three are gone and the SDK is no longer
+/// loaded at all. Its unauthenticated text-to-speech call opened that
+/// company's sign-in window, which would have put a third-party account
+/// prompt in front of the voice coach the first time a reviewer used it
+/// (Guideline 4.7, 5.1.1).
 /// Replies are spoken by iOS (`AVSpeechSynthesizer` via flutter_tts), on
 /// device, with no account and no network.
 ///
 /// What is left of the WebView is a page served from the app's own assets
 /// over loopback that records the microphone with `MediaRecorder` (a secure
 /// context where getUserMedia works on every platform the app runs on) and
-/// hands the bytes back; Dart sends them to Groq Whisper. The [PuterHost]
+/// hands the bytes back; Dart sends them to Groq Whisper. The [VoiceBridgeHost]
 /// widget owns the `InAppWebView`, hands us the controller via
 /// [attachController] and signals readiness.
-class PuterService {
-  PuterService._();
-  static final PuterService instance = PuterService._();
+class VoiceBridgeService {
+  VoiceBridgeService._();
+  static final VoiceBridgeService instance = VoiceBridgeService._();
 
   InAppWebViewController? _controller;
   final Completer<void> _ready = Completer<void>();
@@ -44,7 +45,7 @@ class PuterService {
     try {
       env = await WebViewEnvironment.create();
     } catch (e) {
-      debugPrint('[puter] WebViewEnvironment.create failed: $e');
+      debugPrint('[voice] WebViewEnvironment.create failed: $e');
     }
   }
 
@@ -73,7 +74,7 @@ class PuterService {
         try {
           var path = req.uri.path;
           if (path == '/' || path.isEmpty) path = '/bridge.html';
-          final data = await rootBundle.load('assets/puter$path');
+          final data = await rootBundle.load('assets/voice_bridge$path');
           final bytes =
               data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
           req.response
@@ -86,9 +87,9 @@ class PuterService {
           await req.response.close();
         }
       });
-      debugPrint('[puter] recorder page served on loopback port $_serverPort');
+      debugPrint('[voice] recorder page served on loopback port $_serverPort');
     } catch (e) {
-      debugPrint('[puter] asset server bind failed: $e');
+      debugPrint('[voice] asset server bind failed: $e');
     } finally {
       if (!ready.isCompleted) ready.complete();
     }
@@ -106,10 +107,10 @@ class PuterService {
   }
 
   // Voice
-  final _voiceState = StreamController<PuterVoiceState>.broadcast();
-  Stream<PuterVoiceState> get voiceState => _voiceState.stream;
-  PuterVoiceState _state = PuterVoiceState.idle;
-  PuterVoiceState get state => _state;
+  final _voiceState = StreamController<VoiceState>.broadcast();
+  Stream<VoiceState> get voiceState => _voiceState.stream;
+  VoiceState _state = VoiceState.idle;
+  VoiceState get state => _state;
 
   // Speech output. Created on first use so nothing touches a platform channel
   // under `flutter test`, where there is no plugin to answer.
@@ -127,7 +128,7 @@ class PuterService {
   final _levelCtrl = StreamController<double>.broadcast();
   Stream<double> get voiceLevel => _levelCtrl.stream;
 
-  // ───────────────────────── Wiring (called by PuterHost) ─────────────────────
+  // ───────────────────────── Wiring (called by VoiceBridgeHost) ─────────────────────
 
   void attachController(InAppWebViewController controller) {
     _controller = controller;
@@ -136,28 +137,28 @@ class PuterService {
           handlerName: 'onReady',
           callback: (args) {
             if (!_ready.isCompleted) _ready.complete();
-            debugPrint('[puter] bridge ready');
+            debugPrint('[voice] bridge ready');
           })
       ..addJavaScriptHandler(
           handlerName: 'onLog',
           callback: (args) {
-            debugPrint('[puter:log] ${args.first}');
+            debugPrint('[voice:log] ${args.first}');
           })
       ..addJavaScriptHandler(
           handlerName: 'onError',
           callback: (args) {
             final d = args.first as Map;
-            debugPrint('[puter] error: ${d['error'] ?? 'puter error'}');
+            debugPrint('[voice] error: ${d['error'] ?? 'bridge error'}');
           })
       ..addJavaScriptHandler(
           handlerName: 'onVoiceState',
           callback: (args) {
             final st = ((args.first as Map)['state'] ?? 'idle') as String;
             _emitState(switch (st) {
-              'listening' => PuterVoiceState.listening,
-              'transcribing' => PuterVoiceState.transcribing,
-              'speaking' => PuterVoiceState.speaking,
-              _ => PuterVoiceState.idle,
+              'listening' => VoiceState.listening,
+              'transcribing' => VoiceState.transcribing,
+              'speaking' => VoiceState.speaking,
+              _ => VoiceState.idle,
             });
           })
       ..addJavaScriptHandler(
@@ -187,7 +188,7 @@ class PuterService {
           });
   }
 
-  void _emitState(PuterVoiceState s) {
+  void _emitState(VoiceState s) {
     _state = s;
     if (!_voiceState.isClosed) _voiceState.add(s);
   }
@@ -258,7 +259,7 @@ class PuterService {
     await tts.setLanguage('en-US');
     await tts.setSpeechRate(0.5);
     void done() {
-      _emitState(PuterVoiceState.idle);
+      _emitState(VoiceState.idle);
       final c = _spoken;
       _spoken = null;
       if (c != null && !c.isCompleted) c.complete();
@@ -277,20 +278,20 @@ class PuterService {
   Future<void> speak(String text) async {
     final c = Completer<void>();
     _spoken = c;
-    _emitState(PuterVoiceState.speaking);
+    _emitState(VoiceState.speaking);
     try {
       final tts = await _speech();
       await tts.speak(text);
     } catch (e) {
       debugPrint('[voice] speak failed: $e');
-      _emitState(PuterVoiceState.idle);
+      _emitState(VoiceState.idle);
       if (!c.isCompleted) c.complete();
       _spoken = null;
       return;
     }
     return c.future.timeout(const Duration(seconds: 90), onTimeout: () {
       _spoken = null;
-      _emitState(PuterVoiceState.idle);
+      _emitState(VoiceState.idle);
     });
   }
 
@@ -298,9 +299,9 @@ class PuterService {
     final c = _spoken;
     _spoken = null;
     if (c != null && !c.isCompleted) c.complete();
-    _emitState(PuterVoiceState.idle);
+    _emitState(VoiceState.idle);
     unawaited(_tts?.stop());
   }
 
-  void resetVoice() => _emitState(PuterVoiceState.idle);
+  void resetVoice() => _emitState(VoiceState.idle);
 }

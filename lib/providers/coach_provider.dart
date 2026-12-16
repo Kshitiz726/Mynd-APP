@@ -137,8 +137,8 @@ class CoachProvider extends ChangeNotifier {
     return ApiConfig.instance.displayName ?? '';
   }
 
-  // Groq, reached through our own server, rather than Puter's in-app WebView
-  // bridge. Puter is free, but it asks each person for a Puter account before
+  // Groq, reached through our own server, rather than a third-party SDK in
+  // the in-app WebView. That SDK was free, but it asked each person for an account before
   // it will answer - a second signup, to a company they did not choose, in
   // front of the feature the app is named for. The server already meters and
   // authenticates this route, so the coach now needs nothing beyond being

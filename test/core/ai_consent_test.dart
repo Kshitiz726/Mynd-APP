@@ -109,7 +109,7 @@ void main() {
     // 5.1.2(i) asks the app to specify who the data is sent to. That makes the
     // recipient part of what was agreed, not a detail around it: somebody who
     // said yes while the built-in model was answering has not agreed to their
-    // words going to Anthropic through Puter.
+    // words going to a different company.
 
     test('the recorded answer remembers who it was about', () async {
       SharedPreferences.setMockInitialValues({});
@@ -127,7 +127,7 @@ void main() {
       expect(ai.needsReconsentFor('Groq'), isFalse,
           reason: 'same recipient, already agreed');
       expect(
-          ai.needsReconsentFor('Puter, which passes it to Anthropic'), isTrue,
+          ai.needsReconsentFor('Another company'), isTrue,
           reason: 'different company, so it has not been agreed to');
     });
 

@@ -19,7 +19,7 @@ class GroqService {
   ///
   /// Guideline 5.1.2(i) asks the app to specify the recipient. There used to
   /// be a provider picker that could route a turn to Anthropic or Google
-  /// through a Puter account; it is gone, so the recipient is a constant.
+  /// through a third-party account; it is gone, so the recipient is a constant.
   static const company = 'Groq';
 
   static final GroqService instance = GroqService._();
@@ -378,7 +378,7 @@ class GroqService {
   }
 
   /// The metered coach route. Nothing in the app calls this today, and that is
-  /// deliberate rather than an oversight: the live conversation runs on Puter,
+  /// deliberate rather than an oversight: the live conversation ran on a device-side SDK,
   /// so everything that ever reached here was the app's own plumbing - reading
   /// a brain dump, planning a goal, guessing a mood, rewriting the memory - and
   /// the five-a-day cap was rationing housekeeping instead of chat. Anything

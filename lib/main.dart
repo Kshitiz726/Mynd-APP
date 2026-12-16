@@ -46,7 +46,7 @@ import 'providers/settings_provider.dart';
 import 'providers/streak_provider.dart';
 import 'providers/task_provider.dart';
 import 'services/notification_service.dart';
-import 'widgets/puter_host.dart';
+import 'widgets/voice_bridge_host.dart';
 import 'core/services/soul_service.dart';
 import 'core/services/mail_watch.dart';
 import 'core/services/server_directory.dart';
@@ -456,7 +456,7 @@ class OurMyndApp extends StatelessWidget {
             // going, and a named initial route has nowhere to carry that.
             home: SplashScreen(next: initialRoute, bootAt: bootAt),
             onGenerateRoute: AppRouter.onGenerateRoute,
-            // Keep the Puter.js bridge alive app-wide, off-screen, above routes.
+            // Keep the voice bridge WebView alive app-wide, off-screen, above routes.
             //
             // The app content is Positioned.fill rather than a plain child: a
             // bare Stack hands its children loose constraints, so any route
@@ -465,7 +465,7 @@ class OurMyndApp extends StatelessWidget {
             // with a ListView in it accidentally avoided that; the launch
             // screen, being a logo in the middle of nothing, did not. Pinning
             // it here fixes the class of bug rather than the one instance.
-            // PuterHost stays unpositioned - it is a zero-size offscreen
+            // VoiceBridgeHost stays unpositioned - it is a zero-size offscreen
             // webview and forcing it to fill would put it over the app.
             builder: (context, child) => Stack(
               children: [
@@ -481,7 +481,7 @@ class OurMyndApp extends StatelessWidget {
                   child: ColoredBox(color: context.omColors.bg),
                 ),
                 if (child != null) Positioned.fill(child: child),
-                const PuterHost(),
+                const VoiceBridgeHost(),
               ],
             ),
           );

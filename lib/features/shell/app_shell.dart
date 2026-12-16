@@ -231,8 +231,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           // One rule, one bar.
           //
           // The coach used to get its own branch here, keeping the bar on
-          // screen whenever a PuterService stream said you were not signed in
-          // to Puter. The coach talks to our own server now and that stream is
+          // screen whenever a VoiceBridgeService stream said you were not signed in
+          // to a third-party SDK. The coach talks to our own server now and that stream is
           // permanently false, so the special case did the exact opposite of
           // what it was written for: the bar was always up on the one tab
           // designed not to have one.

@@ -67,7 +67,7 @@ class AiConsentProvider extends ChangeNotifier {
   /// Agreement is to a named recipient, not to the abstract idea of an AI.
   /// Guideline 5.1.2(i) asks the app to specify who the data is sent to, and
   /// somebody who agreed to the built-in model has not agreed to their words
-  /// going to Anthropic through Puter. Storing the company is what lets the
+  /// going to a different company. Storing the company is what lets the
   /// app notice that and ask again.
   String? get consentedCompany => _company;
 

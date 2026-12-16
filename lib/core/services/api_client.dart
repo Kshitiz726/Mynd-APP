@@ -483,9 +483,10 @@ class ApiClient {
   /// Claim one coaching turn. Throws [CoachTurnRefused] when today's free-tier
   /// budget is spent.
   ///
-  /// The coach reply itself is generated on the device by Puter, so this is the
-  /// only point at which the server can enforce the cap - which is exactly why
-  /// it exists rather than the count being kept locally.
+  /// This was written when the coach reply was generated on the device by a
+  /// third-party SDK, so this was the only point at which the server could
+  /// enforce the cap. The reply now comes from our own server, which meters
+  /// the turn itself; this claim stays as the client-side budget check.
   Future<({bool premium, int? remaining, int? used, int? limit})>
       spendCoachTurn() async {
     try {
