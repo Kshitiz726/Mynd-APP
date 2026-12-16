@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>OurMynd · Actions before resubmission · 16 Dec 2026</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm 9mm 10mm; }
+  body { font: 8.9pt/1.28 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 2px; }
+  .lead { color: #444; font-size: 8.4pt; margin: 0 0 5px; }
+  h2 { font-size: 10pt; margin: 6px 0 2px; padding-bottom: 2px; border-bottom: 1.5px solid #111; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0 2px; }
+  th, td { border: 1px solid #bbb; padding: 2px 4px; text-align: left; vertical-align: top; font-size: 8.3pt; }
+  th { background: #eee; }
+  .st { font-weight: bold; white-space: nowrap; text-align: center; }
+  .OPEN { background: #fde3e3; color: #b71c1c; } .DONE { background: #e3f3e3; color: #1b5e20; } .USER { background: #fff3d6; color: #8a5a00; }
+  ol { margin: 2px 0 2px 16px; padding: 0; } li { margin: 1px 0; }
+  code { font: 8.4pt Menlo, monospace; background: #f3f3f3; padding: 0 2px; }
+  .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 3px 8px; margin: 5px 0; font-size: 8.4pt; }
+</style></head><body>
+<h1>Actions before resubmission</h1>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · 16 Dec 2026 · from the Guidelines Checklist rev 4: 79 PASS, 1 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+
+<table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Correct the App Privacy labels: no data type “used for tracking”, add Purchase History</td><td>5.1.2(i), cause of the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>2</td><td>Re-add both subscriptions to the draft submission</td><td>Submission mechanics</td><td>Account Holder / Admin</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>3</td><td>Redeploy ourmynd.com from the corrected privacy policy</td><td>5.1.1(i) accuracy</td><td>Developer (Vercel)</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>4</td><td>Device check of the voice coach on build 28</td><td>4.7, 5.1.1 (no third-party sign-in)</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
+<tr><td>5</td><td>Push the nine local commits</td><td>Housekeeping</td><td>Developer, on your word</td><td class="st USER">WAITING</td></tr>
+<tr><td>6</td><td>Submit: gates, four items, submit, confirm state</td><td>All</td><td>Engineering, after 1 to 4</td><td class="st DONE">READY</td></tr>
+</tbody></table>
+
+<h2>1 · App Privacy labels (5.1.2(i))</h2>
+<p style="margin:1px 0">Why: Email Address was answered “Used for Tracking: Yes”, so Apple expects an ATT prompt the app rightly lacks. The binary already says the truth (<code>NSPrivacyTracking = false</code>, Purchase History declared); only the questionnaire contradicts it, and the API cannot edit it.</p>
+<ol>
+<li>App Store Connect → My Apps → OurMynd → sidebar <b>App Privacy</b> → <b>Edit</b> next to Data Types.</li>
+<li>Open <b>Email Address</b> → “used for tracking purposes?” → <b>No</b> → Save. Open every other type (Name, User ID, Health &amp; Fitness, Audio Data, Photos or Videos, Other User Content) and confirm <b>No</b>.</li>
+<li>Edit Data Types again → tick <b>Purchase History</b> → Next → purpose <b>App Functionality</b>, linked to user <b>Yes</b>, tracking <b>No</b> → Save.</li>
+<li>Press <b>Publish</b> at the top right. Without it the reviewer still sees the old answers.</li>
+<li>Done when the page shows only <b>Data Linked to You</b> and no <b>Data Used to Track You</b> heading. Send a screenshot; that is the only verification possible.</li>
+</ol>
+
+<h2>2 · Subscriptions back in the draft</h2>
+<ol>
+<li>App Store Connect → OurMynd → <b>Subscriptions</b> → group <b>OurMynd Premium</b> → <b>OurMynd Pro Monthly</b> → <b>Add for Review</b>. Repeat for <b>OurMynd Pro Yearly</b>.</li>
+<li>Done when the draft lists four items: version 1.0 (build 28), the group, Monthly, Yearly. Do this after item 1, or the 10 Dec rejection repeats word for word.</li>
+</ol>
+
+<h2>3 · Privacy policy on ourmynd.com</h2>
+<ol>
+<li>The hosted page still says the app takes no payment, that rooms carry live audio (LiveKit), and that the coach can route through Puter. All three are false for build 28 and a reviewer reads this page first.</li>
+<li>Deploy <code>appreview/privacy.html</code> (dated 15 December 2026) to the Vercel project as <code>/privacy</code>. Terms and Support are unchanged.</li>
+<li>Done when <code>https://ourmynd.com/privacy</code> returns 200 and contains “In-App Purchase” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
+</ol>
+
+<h2>4 · Voice coach on a phone (build 28)</h2>
+<ol>
+<li>Build 28 speaks replies with iOS on device instead of Puter, whose text-to-speech opened a sign-in window for unauthenticated users. Widget tests cannot prove audio.</li>
+<li>A tester opens Chat → voice coach → taps to talk → says anything → the reply is read aloud, with <b>no</b> “Sign in to Puter” or any other prompt. Report yes or no.</li>
+</ol>
+
+<h2>5 · Push</h2>
+<ol><li>Nine commits on <code>home-ui-polish</code> since 15 Dec are local only (build 26 through 28, docs). Nothing goes to the remote until you say yes.</li></ol>
+
+<h2>6 · Submit sequence, run on the word “submit”</h2>
+<ol>
+<li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 15 December text.</li>
+<li>Gate: draft holds exactly four items; Notes for Review is the build-28 text (3,983 chars); review video attached.</li>
+<li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
+</ol>
+<div class="box"><b>Order:</b> 1 → 2 → 3 (3 can run in parallel) → 4 → “submit”. Items 1 and 3 are the two that would be rejected on sight if skipped.</div>
+</body></html>
