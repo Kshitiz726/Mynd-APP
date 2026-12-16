@@ -122,7 +122,7 @@
 <main>
   <div class="title">
     <h1>Privacy Policy</h1>
-    <p class="stamp">Last updated: 15 December 2026</p>
+    <p class="stamp">Last updated: 16 December 2026</p>
   </div>
       <p>This Privacy Policy explains how we collect, use, store, and protect your personal information when you use the OurMynd mobile application and related services (the "App"), and what rights you have over that information.</p>
       <hr>
@@ -142,6 +142,9 @@
       <li><strong>Voice notes:</strong> if you record a voice note, the audio is uploaded and converted to text so the coach can read it. We keep the resulting text as part of your conversation. The audio itself is not retained after transcription</li>
       <li><strong>Tasks and goals:</strong> the tasks, goals, habits, streaks, and reflections you create in the App</li>
       <li><strong>Shared sessions:</strong> which focus rooms and body doubling sessions you join, when, and the generated display name shown to the other participants. Focus rooms have no audio or text channel, so nothing you say or write is shared there. We also keep any report you make about another user</li>
+      <li><strong>Profile picture:</strong> if you choose to set one, the photo you take or pick. It is stored on our servers so it can be shown on your profile, and you can replace or remove it at any time</li>
+      <li><strong>Calendar (optional):</strong> if you connect one calendar from your phone, the App reads the events in that calendar on your device so it does not plan work on top of a meeting, and writes the focus blocks you plan back into it. Event titles and times are sent to our AI provider only when you ask the coach about your day (see section 4). We do not copy your calendar to our servers. You can disconnect it at any time in Settings</li>
+      <li><strong>Email account (optional):</strong> if you connect a Gmail account in Settings, the App talks to Gmail directly from your phone, using an app password that Google issues for this purpose. The app password is stored in your device&rsquo;s keychain and is never sent to our servers. When you ask the coach about your inbox, the sender, subject and opening lines of your most recent messages are read on your device and sent to our AI provider to answer that one question (see section 4). When you ask the coach to send an email, it is sent from your phone through Gmail as you. We do not copy your mailbox to our servers, and reading your inbox never marks a message as read. You can disconnect at any time in Settings, which removes the app password from your device</li>
       </ul>
       <p><strong>Information collected automatically</strong></p>
       <ul>
@@ -149,6 +152,8 @@
       <li><strong>Device information:</strong> device type, operating system, and app version</li>
       <li><strong>Notification preferences:</strong> your chosen reminder times and whether push notifications are enabled</li>
       </ul>
+      <p><strong>What we do not collect</strong></p>
+      <p>We do not collect your location, and the App does not ask for location permission. We do not track you across other companies&rsquo; apps or websites, we use no advertising identifier, and the App contains no advertising, analytics or crash-reporting SDK from any third party.</p>
       <p><strong>Payment information</strong></p>
       <p>OurMynd Pro is sold as a monthly or yearly auto-renewing subscription through <strong>Apple&rsquo;s In-App Purchase</strong>. We do not collect or store any card details.</p>
       <p>Apple takes the payment and holds the card details; we never receive or store your card number. We receive and keep only confirmation that a subscription is active, which plan it is, when the current period ends, and Apple&rsquo;s transaction identifier, so the App can unlock Pro on every device you sign in to. Apple&rsquo;s handling of your payment is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple&rsquo;s own privacy policy</a>. You can manage or cancel the subscription in your Apple ID settings at any time.</p>
@@ -167,6 +172,7 @@
       <tr><td>Generate your daily plans, reminders, and reflections, and remember your goals and patterns over time so the coach becomes more helpful</td><td>Performance of our contract with you, and your explicit consent where the information concerns your health</td></tr>
       <tr><td>Process anything you share that relates to your mental health or wellbeing</td><td>Your explicit consent, which you give separately in the App and can withdraw at any time</td></tr>
       <tr><td>Send you notifications and reminders you have asked for</td><td>Performance of our contract with you</td></tr>
+      <tr><td>Read your calendar or your inbox, and send an email, when you ask the coach to, where you have chosen to connect them</td><td>Performance of our contract with you, for a feature you connected yourself and can disconnect at any time</td></tr>
       <tr><td>Manage a subscription, where you have one, and keep the record of what you paid</td><td>Performance of our contract with you, and compliance with a legal obligation for the tax record</td></tr>
       <tr><td>Provide customer support and handle complaints</td><td>Performance of our contract with you, and our legitimate interest in running our business well</td></tr>
       <tr><td>Keep the App secure, prevent fraud and abuse, and act on reports about conduct in shared sessions</td><td>Our legitimate interest in protecting our users and our service, and our legal obligations</td></tr>
@@ -188,8 +194,10 @@
       <li>The context the coach is given to answer with: the relevant parts of your goals, tasks, routines and saved memory</li>
       <li><strong>Your mood and memory entries, only if you have separately agreed to that.</strong> Health-related context is governed by its own explicit consent, asked separately (see section 2). If you decline it, the coach still works and that context is not included</li>
       <li><strong>Voice-note audio, if you record one.</strong> Voice notes are uploaded and converted to text so that the coach can read them</li>
+      <li><strong>Calendar event titles and times, only if you have connected a calendar</strong> and only for a turn that asks about your day</li>
+      <li><strong>The sender, subject and opening lines of your most recent emails, only if you have connected Gmail</strong> and only for a turn that asks about your inbox</li>
       </ul>
-      <p>We do not send your name, your email address, your payment details, or your location to any AI provider.</p>
+      <p>We do not send your name, your email address, your payment details, or your location to any AI provider. Your email app password is never sent to any AI provider or to us.</p>
       <p><strong>Who it is sent to</strong></p>
       <ul>
       <li><strong>Groq, Inc.</strong> (United States) handles coaching replies and voice-note transcription. Groq is the only AI provider that receives what you type or say to the coach</li>
@@ -222,6 +230,7 @@
       <li><strong>AI provider</strong>: <strong>Groq</strong> to generate coaching responses and transcribe voice notes. See section 4</li>
       <li><strong>Payment processing</strong>: <strong>Apple</strong> processes subscription payments through In-App Purchase and never passes us your card details. See section 2</li>
       <li><strong>Hosting, database and authentication</strong> (Supabase, Render, Google, Apple) to run the App and sign you in</li>
+      <li><strong>Your email provider (Google)</strong>, only if you connect Gmail. The App connects to Gmail directly from your phone to read your inbox and to send the messages you ask for. Google&rsquo;s handling of your account is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google&rsquo;s privacy policy</a>; we are not a party to that connection and never hold the credential</li>
       <li><strong>Other users</strong>, who see your generated display name and your focus timer while you are in a focus room or a body doubling session with them. They are never shown your real name or email address, and they cannot hear or message you</li>
       <li><strong>Professional advisers</strong> such as accountants and lawyers, where necessary</li>
       <li><strong>Legal authorities</strong>, where we are required to disclose by law, or where disclosure is necessary to protect someone from serious harm</li>
@@ -244,6 +253,9 @@
       <thead><tr><th>What</th><th>How long</th></tr></thead>
       <tbody>
       <tr><td>Account, conversations, tasks, goals and memory</td><td>For as long as your account is open</td></tr>
+      <tr><td>Your profile picture</td><td>Until you replace or remove it, or delete your account</td></tr>
+      <tr><td>Your Gmail app password and your choice of calendar</td><td>On your device only, until you disconnect in Settings or remove the App. Never held on our servers</td></tr>
+      <tr><td>Calendar events and email content read for a coach reply</td><td>Not stored by us. Sent to the AI provider for that one reply and not kept afterwards (see section 4)</td></tr>
       <tr><td>An account with no sign-in for 24 months</td><td>We email you first. If you do not sign in within 30 days of that email, the account and its data are deleted</td></tr>
       <tr><td>Everything above, after you delete your account</td><td>Permanently deleted. Removal from our live systems completes within 30 days, and any copies held in encrypted backups are overwritten within 90 days, after which no copy remains</td></tr>
       <tr><td>Payment and transaction records, where you have paid us</td><td>6 years from the end of the financial year, as UK tax law requires</td></tr>

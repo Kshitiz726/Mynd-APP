@@ -5,7 +5,7 @@
 <title>OurMynd — App Store Review Guidelines Compliance Checklist</title>
 <style>
   @page { size: A4; margin: 14mm 12mm 16mm 12mm;
-    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026 · rev 4"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
+    @bottom-left { content: "OurMynd · App Store Review Guidelines Checklist · 15 Dec 2026 · rev 5"; font: 8pt Helvetica, Arial, sans-serif; color: #666; }
     @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #666; } }
   * { box-sizing: border-box; }
   body { font: 9.4pt/1.38 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
@@ -52,7 +52,7 @@
     <tr><td class="k">Category</td><td>Productivity (primary) · Health &amp; Fitness (secondary)</td></tr>
     <tr><td class="k">Monetisation</td><td>Auto-renewable subscriptions via StoreKit: <code>com.ourmynd.app.pro.monthly</code> £9.99 · <code>com.ourmynd.app.pro.yearly</code> £99.99 · group “OurMynd Premium”</td></tr>
     <tr><td class="k">Device family</td><td>iPhone only (<code>TARGETED_DEVICE_FAMILY = 1</code>); runs on iPad in compatibility mode</td></tr>
-    <tr><td class="k">Audit date</td><td>15 December 2026 (rev 4: legal URLs re-verified; dormant code, location permission and provider picker removed; speech moved on device; CoreLocation symbols stripped, build 28)</td></tr>
+    <tr><td class="k">Audit date</td><td>16 December 2026 (rev 5: privacy policy audited against the binary and revised for the profile picture, calendar and Gmail flows; hosted page still the 23 Nov text. Rev 4, 15 Dec: dormant code, location permission and provider picker removed; speech moved on device; build 28)</td></tr>
     <tr><td class="k">Guideline revision</td><td>App Review Guidelines as published at audit date (sections 1–5, Before/After You Submit)</td></tr>
     <tr><td class="k">Prior rejections</td><td>2 Nov 2026 — 5.1.1(i)/5.1.2(i) AI data sharing · 25 Nov 2026 — Terms of Use link in metadata · 10 Dec 2026 — 5.1.1(iv) consent button wording, 5.1.2(i) tracking label without ATT</td></tr>
   </table>
@@ -190,7 +190,7 @@
 
 <h2>5. Legal</h2>
 <table class="rules"><thead><tr><th>Ref</th><th>Requirement</th><th>Status</th><th>Evidence / action</th></tr></thead><tbody>
-<tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st PASS">PASS</td><td>In-app links on login, paywall and Health data screen. Policy text names mood/energy, third-party AI processing, retention and deletion. Hosted at https://ourmynd.com/privacy → 200 (27.6 KB, verified 15 Dec 16:19 UTC).</td></tr>
+<tr><td class="id">5.1.1(i)</td><td class="rule">Privacy policy linked in metadata and in-app; names data, third parties, retention, deletion</td><td class="st ACTION">ACTION</td><td>In-app links on login, paywall and Health data screen. Policy revised 16 Dec 2026 after an audit against the binary: it now also names the profile picture, the phone calendar and the optional Gmail connection (read on device, sent to Groq for one reply, never stored by us), and states no location, no tracking, no analytics SDK. The hosted page at https://ourmynd.com/privacy still serves the 23 Nov text (LiveKit, Puter, no payment), checked 16 Dec 17:07 UTC. PASS once appreview/privacy.html is deployed there.</td></tr>
 <tr><td class="id">5.1.1(ii)</td><td class="rule">Consent for data collection; easy withdrawal; clear purpose strings</td><td class="st PASS">PASS</td><td>Consent screens before coach, dictation and calendar; withdraw in Profile → Health data; purpose strings present for calendar, camera, location, microphone, photos, speech.</td></tr>
 <tr><td class="id">5.1.1(iii)</td><td class="rule">Data minimisation</td><td class="st PASS">PASS</td><td><b>Fixed in build 28.</b> No location API in the build: the geolocator dependency and both <code>NSLocation*UsageDescription</code> strings were removed, since nothing had asked for a location since the local-news frame went. Build 27 drew ITMS-90683 because permission_handler still compiled its location strategy; the Podfile now assigns the permission macros explicitly with location off, and the archive is checked for CoreLocation symbols before upload. Camera, microphone and photo library strings state the single use of each. Mail is read over IMAP on device; files and photos come through system pickers.</td></tr>
 <tr><td class="id">5.1.1(iv)</td><td class="rule">Respect permission settings; no manipulation into consent</td><td class="st PASS">PASS</td><td><b>Fixed in build 26.</b> All six pre-permission screens (health ×2, coach, notifications, microphone, calendar) use “Continue” / “Not now”; no HealthKit is used.</td></tr>

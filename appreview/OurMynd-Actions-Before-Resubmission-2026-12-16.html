@@ -2,30 +2,30 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>OurMynd · Actions before resubmission · 16 Dec 2026</title>
 <style>
-  @page { size: A4; margin: 9mm 10mm 9mm 10mm; }
-  body { font: 8.9pt/1.28 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
-  h1 { font-size: 15pt; margin: 0 0 2px; }
-  .lead { color: #444; font-size: 8.4pt; margin: 0 0 5px; }
-  h2 { font-size: 10pt; margin: 6px 0 2px; padding-bottom: 2px; border-bottom: 1.5px solid #111; }
-  table { border-collapse: collapse; width: 100%; margin: 4px 0 2px; }
-  th, td { border: 1px solid #bbb; padding: 2px 4px; text-align: left; vertical-align: top; font-size: 8.3pt; }
+  @page { size: A4; margin: 7mm 8mm 7mm 8mm; }
+  body { font: 8.1pt/1.22 Helvetica, Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 13pt; margin: 0 0 1px; }
+  .lead { color: #444; font-size: 7.8pt; margin: 0 0 3px; }
+  h2 { font-size: 9pt; margin: 4px 0 1px; padding-bottom: 2px; border-bottom: 1.5px solid #111; }
+  table { border-collapse: collapse; width: 100%; margin: 2px 0 1px; }
+  th, td { border: 1px solid #bbb; padding: 1px 3px; text-align: left; vertical-align: top; font-size: 7.8pt; }
   th { background: #eee; }
   .st { font-weight: bold; white-space: nowrap; text-align: center; }
   .OPEN { background: #fde3e3; color: #b71c1c; } .DONE { background: #e3f3e3; color: #1b5e20; } .USER { background: #fff3d6; color: #8a5a00; }
   ol { margin: 2px 0 2px 16px; padding: 0; } li { margin: 1px 0; }
-  code { font: 8.4pt Menlo, monospace; background: #f3f3f3; padding: 0 2px; }
-  .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 3px 8px; margin: 5px 0; font-size: 8.4pt; }
+  code { font: 7.6pt Menlo, monospace; background: #f3f3f3; padding: 0 2px; }
+  .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 2px 6px; margin: 3px 0; font-size: 7.8pt; }
 </style></head><body>
 <h1>Actions before resubmission</h1>
-<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · 16 Dec 2026 · from the Guidelines Checklist rev 4: 79 PASS, 1 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 17:07 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
 
 <table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td>Correct the App Privacy labels: no data type “used for tracking”, add Purchase History</td><td>5.1.2(i), cause of the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st OPEN">OPEN</td></tr>
-<tr><td>2</td><td>Re-add both subscriptions to the draft submission</td><td>Submission mechanics</td><td>Account Holder / Admin</td><td class="st OPEN">OPEN</td></tr>
-<tr><td>3</td><td>Redeploy ourmynd.com from the corrected privacy policy</td><td>5.1.1(i) accuracy</td><td>Developer (Vercel)</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>2</td><td>Both subscriptions in the draft submission (a draft now exists with two items; version 1.0 is not in it yet)</td><td>Submission mechanics</td><td>Account Holder / Admin</td><td class="st USER">CONFIRM</td></tr>
+<tr><td>3</td><td>Redeploy ourmynd.com from the 16 Dec privacy policy (live page is still the 23 Nov text)</td><td>5.1.1(i) accuracy</td><td>Developer (Vercel)</td><td class="st OPEN">OPEN</td></tr>
 <tr><td>4</td><td>Device check of the voice coach on build 28</td><td>4.7, 5.1.1 (no third-party sign-in)</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
-<tr><td>5</td><td>Push the nine local commits</td><td>Housekeeping</td><td>Developer, on your word</td><td class="st USER">WAITING</td></tr>
-<tr><td>6</td><td>Submit: gates, four items, submit, confirm state</td><td>All</td><td>Engineering, after 1 to 4</td><td class="st DONE">READY</td></tr>
+<tr><td>5</td><td>Push the local commits</td><td>Housekeeping</td><td>Developer, on your word</td><td class="st USER">WAITING</td></tr>
+<tr><td>6</td><td>Submit: gates, add version 1.0 to the draft, submit, confirm state</td><td>All</td><td>Engineering, after 1 to 4</td><td class="st DONE">READY</td></tr>
 </tbody></table>
 
 <h2>1 · App Privacy labels (5.1.2(i))</h2>
@@ -35,20 +35,21 @@
 <li>Open <b>Email Address</b> → “used for tracking purposes?” → <b>No</b> → Save. Open every other type (Name, User ID, Health &amp; Fitness, Audio Data, Photos or Videos, Other User Content) and confirm <b>No</b>.</li>
 <li>Edit Data Types again → tick <b>Purchase History</b> → Next → purpose <b>App Functionality</b>, linked to user <b>Yes</b>, tracking <b>No</b> → Save.</li>
 <li>Press <b>Publish</b> at the top right. Without it the reviewer still sees the old answers.</li>
-<li>Done when the page shows only <b>Data Linked to You</b> and no <b>Data Used to Track You</b> heading. Send a screenshot; that is the only verification possible.</li>
+<li>Done when the page shows only <b>Data Linked to You</b> and no <b>Data Used to Track You</b> heading. Send a screenshot; that is the only verification possible (the API returns 404 for App Privacy, checked again today).</li>
+<li>Calendar and Gmail content is read on the phone and sent to Groq for one reply only, never stored by us, so it is described in the policy and not ticked as a data type. The reasoning is in <code>appreview/asc-privacy-answers.md</code> § 3a.</li>
 </ol>
 
 <h2>2 · Subscriptions back in the draft</h2>
 <ol>
-<li>App Store Connect → OurMynd → <b>Subscriptions</b> → group <b>OurMynd Premium</b> → <b>OurMynd Pro Monthly</b> → <b>Add for Review</b>. Repeat for <b>OurMynd Pro Yearly</b>.</li>
-<li>Done when the draft lists four items: version 1.0 (build 28), the group, Monthly, Yearly. Do this after item 1, or the 10 Dec rejection repeats word for word.</li>
+<li>Checked 17:07 UTC: a draft submission exists (id <code>3f161e25</code>, READY_FOR_REVIEW, not submitted) holding <b>two items</b>. The API cannot name subscription items; both products still read READY_TO_SUBMIT, and <b>version 1.0 is not in the draft</b>. That matches “Monthly and Yearly added, version not yet added”.</li>
+<li>Confirm in App Store Connect that the two items are OurMynd Pro Monthly and Yearly. Leave the draft open: I add version 1.0 (build 28) to it at submit time. Do not press Submit yourself before item 1 is published.</li>
 </ol>
 
 <h2>3 · Privacy policy on ourmynd.com</h2>
 <ol>
-<li>The hosted page still says the app takes no payment, that rooms carry live audio (LiveKit), and that the coach can route through Puter. All three are false for build 28 and a reviewer reads this page first.</li>
-<li>Deploy <code>appreview/privacy.html</code> (dated 15 December 2026) to the Vercel project as <code>/privacy</code>. Terms and Support are unchanged.</li>
-<li>Done when <code>https://ourmynd.com/privacy</code> returns 200 and contains “In-App Purchase” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
+<li>Checked 17:07 UTC: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all return 200, but the live privacy page is still dated <b>23 November 2026</b>: it mentions LiveKit once and Puter twice. Both are false for build 28 and a reviewer reads this page first.</li>
+<li>5.1.1(i) audit of the policy against the binary found three flows it never mentioned: the <b>profile picture</b> (uploaded to our server), the <b>phone calendar</b> (read on device, titles sent to Groq when you ask about your day) and the optional <b>Gmail connection</b> (app password in the keychain, inbox read on device, sent to Groq for that reply, mail sent as you). <code>appreview/privacy.html</code> now dated <b>16 December 2026</b> adds all three to sections 2, 3, 4, 6 and 8, plus a “What we do not collect” statement: no location, no cross-app tracking, no ad identifier, no analytics or crash SDK.</li>
+<li>Deploy that file to the Vercel project as <code>/privacy</code>. Terms and Support are unchanged. Done when the live page says “Last updated: 16 December 2026” and contains “Gmail” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
 </ol>
 
 <h2>4 · Voice coach on a phone (build 28)</h2>
@@ -58,13 +59,13 @@
 </ol>
 
 <h2>5 · Push</h2>
-<ol><li>Nine commits on <code>home-ui-polish</code> since 15 Dec are local only (build 26 through 28, docs). Nothing goes to the remote until you say yes.</li></ol>
+<ol><li>Eleven commits on <code>home-ui-polish</code> since 15 Dec are local only (build 26 through 28, the privacy policy, docs). Nothing goes to the remote until you say yes.</li></ol>
 
 <h2>6 · Submit sequence, run on the word “submit”</h2>
 <ol>
-<li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 15 December text.</li>
-<li>Gate: draft holds exactly four items; Notes for Review is the build-28 text (3,983 chars); review video attached.</li>
+<li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 16 December text.</li>
+<li>Gate: your screenshot of item 1; draft <code>3f161e25</code> holds the two subscriptions; Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). Then I add version 1.0 to the draft.</li>
 <li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
 </ol>
-<div class="box"><b>Order:</b> 1 → 2 → 3 (3 can run in parallel) → 4 → “submit”. Items 1 and 3 are the two that would be rejected on sight if skipped.</div>
+<div class="box"><b>Order:</b> 1 → 3 (can run in parallel) → confirm 2 → 4 → “submit”. Items 1 and 3 are the two that would be rejected on sight if skipped. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
 </body></html>

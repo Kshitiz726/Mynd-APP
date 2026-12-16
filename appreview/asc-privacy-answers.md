@@ -20,7 +20,7 @@ Path: **App Store Connect → your app → App Privacy → Edit**.
 
 ## 2. Which data types
 
-Tick exactly these seven. For every one of them the follow-up answers are the
+Tick exactly these eight. For every one of them the follow-up answers are the
 same, which is what makes this quick:
 
 - **Used for Tracking:** No
@@ -55,8 +55,28 @@ and the questionnaire disagree.
 | **Contacts** | Mail is read over IMAP on the device. No address book is uploaded. |
 | **Usage Data**, **Product Interaction**, **Advertising Data** | No analytics, ads or attribution SDK exists in the project. |
 | **Diagnostics**, **Crash Data**, **Performance Data** | No crash or performance SDK exists in the project. |
-| **Purchase History** | Stripe holds this, and the app does not send it to us as a user data type. Revisit this if you add In-App Purchase. |
 | **Sensitive Info** | Apple scopes this to race, sexual orientation, disability, religion, political opinion, biometric and union membership. The app does not ask for any of them. Mood goes under Health, above. |
+
+---
+
+## 3a. Calendar and Gmail are described, not declared
+
+The app can read one phone calendar and, if the person connects Gmail with an
+app password, their inbox. Both are read **on the device** and the titles or
+the sender, subject and opening lines are sent to Groq only for the one coach
+turn that asked about them. Our server never receives or stores either, and
+the Gmail app password lives in the device keychain only.
+
+Apple defines "collect" as transmitting data off the device in a way that lets
+you or a partner keep it longer than needed to answer the request in real time.
+A single real-time processor call that is not retained does not meet that, so
+**Emails or Text Messages** and a calendar entry under **Other User Content**
+are not ticked. The privacy policy (sections 2, 4, 6 and 8, 16 December 2026)
+describes both flows in full, which is what 5.1.1(i) asks for.
+
+If the server ever stores mail or calendar content, add **Emails or Text
+Messages** (linked yes, tracking no, App Functionality) to both the manifest
+and the questionnaire in the same build.
 
 ---
 
