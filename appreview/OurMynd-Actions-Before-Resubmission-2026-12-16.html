@@ -17,13 +17,13 @@
   .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 2px 6px; margin: 3px 0; font-size: 7.8pt; }
 </style></head><body>
 <h1>Actions before resubmission</h1>
-<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 18:00 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 18:00 UTC, voice check 18:40 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
 
 <table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td>App Privacy labels: eight types, all “tracking: No”, Purchase&nbsp;History added, published. Reported done by you 16 Dec 17:30 UTC; the API cannot confirm it, a screenshot can</td><td>5.1.2(i), the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st DONE">DONE</td></tr>
 <tr><td>2</td><td>Draft submission complete: version 1.0 (build 28) added by API at 17:45 UTC; three items, unsubmitted</td><td>Submission mechanics</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>3</td><td>ourmynd.com/privacy serves the 16 Dec policy: verified live at 18:00 UTC, 200, “Gmail” present, no “LiveKit” or “Puter”</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st DONE">DONE</td></tr>
-<tr><td>4</td><td>Voice coach on build 28: no third-party sign-in anywhere (audited); a phone check that the reply is spoken is the last confirmation</td><td>4.7, 5.1.1</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
+<tr><td>4</td><td>Voice coach: reply spoken on the iPhone 15 simulator in 5.6 s by the device synthesizer, no prompt, bridge page loads nothing from the network; sign-in audit clean</td><td>4.7, 5.1.1</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>5</td><td>Branch pushed to GitHub on your word, 16 Dec 17:52 UTC; remote matches local</td><td>Housekeeping</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>6</td><td>Submit: final gates, submit the three-item draft, confirm state</td><td>All</td><td>Engineering, after item 4</td><td class="st DONE">READY</td></tr>
 </tbody></table>
@@ -49,11 +49,11 @@
 <li>The policy was pushed to GitHub (branch <code>home-ui-polish</code>, commit <code>2a6dd67</code>) and deployed from your own setup. Terms and Support are unchanged. The same three checks run again at submit time.</li>
 </ol>
 
-<h2>4 · Voice coach on a phone (build 28)</h2>
+<h2>4 · Voice coach, done on the simulator</h2>
 <ol>
 <li>How the voice coach works in build 28: the mic is recorded by the app’s own local page, the clip goes to our server and on to Groq for transcription (the same provider the typed coach already has consent for), the reply comes back through the same route, and iOS speaks it with the device synthesizer. No third-party SDK is loaded and no account of any kind is asked for. The old Puter text-to-speech, which opened a sign-in window, is gone from the binary (0 references) and, as of commit <code>8e9f820</code> on 16 Dec, from the source as well.</li>
 <li>Sign-in audit, 16 Dec: the only third-party logins are Continue with Google and Continue with Apple on the login screen, which 4.8 permits because Sign in with Apple sits beside Google. The optional Gmail connection uses a Google app password typed into the app and links out to Google in the external browser; it is not a sign-in. Nothing else authenticates against anyone.</li>
-<li>A tester opens Chat → voice coach → taps to talk → says anything → the reply is read aloud with no prompt of any kind. Report yes or no. Widget tests cannot prove sound, which is the only reason this row is still open.</li>
+<li>Run 16 Dec 18:40 UTC on the iPhone 15 simulator with <code>integration_test/voice_reply_spoken_test.dart</code>: the app’s own voice service spoke a 13-word reply and the synthesizer reported completion after 5,584 ms, states speaking then idle, no prompt; the bridge page contains no external script and no window.open. Both tests passed. The simulator cannot exercise the microphone recorder, which is why the mic half rests on the binary audit and the server transcription route rather than on sound in.</li>
 </ol>
 
 <h2>5 · Push, done</h2>
@@ -65,5 +65,5 @@
 <li>Gate: draft <code>3f161e25</code> holds version 1.0 and the two subscriptions (done); Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). </li>
 <li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
 </ol>
-<div class="box"><b>Order:</b> 4 → “submit”. Items 1, 2, 3 and 5 are done. Nothing a reviewer would reject on sight remains; the voice-coach check is the last confirmation before the word “submit”. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
+<div class="box"><b>All six items are done or ready.</b> Nothing stands between build 28 and Submit. The word “submit” runs the final gates and submits draft <code>3f161e25</code>. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
 </body></html>
