@@ -17,15 +17,15 @@
   .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 2px 6px; margin: 3px 0; font-size: 7.8pt; }
 </style></head><body>
 <h1>Actions before resubmission</h1>
-<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 18:00 UTC, voice check 18:40 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 18:00 UTC, voice check 18:40 UTC, submit attempted 18:24 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
 
 <table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td>App Privacy labels: eight types, all “tracking: No”, Purchase&nbsp;History added, published. Reported done by you 16 Dec 17:30 UTC; the API cannot confirm it, a screenshot can</td><td>5.1.2(i), the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st DONE">DONE</td></tr>
-<tr><td>2</td><td>Draft submission complete: version 1.0 (build 28) added by API at 17:45 UTC; three items, unsubmitted</td><td>Submission mechanics</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
+<tr><td>2</td><td>Draft needs a fourth item: the subscription group “OurMynd Premium” itself. Apple refused the submit until the group is in the draft, and the API cannot add it</td><td>Submission mechanics</td><td>Account Holder / Admin, in the browser</td><td class="st OPEN">OPEN</td></tr>
 <tr><td>3</td><td>ourmynd.com/privacy serves the 16 Dec policy: verified live at 18:00 UTC, 200, “Gmail” present, no “LiveKit” or “Puter”</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st DONE">DONE</td></tr>
 <tr><td>4</td><td>Voice coach: reply spoken on the iPhone 15 simulator in 5.6 s by the device synthesizer, no prompt, bridge page loads nothing from the network; sign-in audit clean</td><td>4.7, 5.1.1</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>5</td><td>Branch pushed to GitHub on your word, 16 Dec 17:52 UTC; remote matches local</td><td>Housekeeping</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
-<tr><td>6</td><td>Submit: final gates, submit the three-item draft, confirm state</td><td>All</td><td>Engineering, after item 4</td><td class="st DONE">READY</td></tr>
+<tr><td>6</td><td>Submit: all gates passed at 18:24 UTC; Apple returned 409 on submit for the missing group item. Re-run the moment item 2 is done</td><td>All</td><td>Engineering, after item 2</td><td class="st USER">WAITING</td></tr>
 </tbody></table>
 
 <h2>1 · App Privacy labels (5.1.2(i)), done</h2>
@@ -36,10 +36,11 @@
 <li>Calendar and Gmail content is read on the phone and sent to Groq for one reply only, never stored by us, so it is described in the policy and not ticked as a data type. The reasoning is in <code>appreview/asc-privacy-answers.md</code> § 3a.</li>
 </ol>
 
-<h2>2 · Subscriptions back in the draft</h2>
+<h2>2 · The subscription group must join the draft</h2>
 <ol>
-<li>17:45 UTC: version 1.0 (build 28) added to draft <code>3f161e25</code> through the API (201). The draft now holds <b>three items</b>: version 1.0 READY_FOR_REVIEW plus the two items you added, which the API cannot name but which match Monthly and Yearly (both still READY_TO_SUBMIT until submission). Nothing was submitted; submittedDate is null.</li>
-<li>Glance at the draft in App Store Connect: it should list version 1.0, OurMynd Pro Monthly and OurMynd Pro Yearly. Do not press Submit yourself; item 3 must land first.</li>
+<li>18:24 UTC: with every gate green I submitted draft <code>3f161e25</code>. Apple refused it (409): <i>“A subscription must be submitted with its subscription group version when the group has no prior approved version.”</i> The group OurMynd Premium has never been approved, so its display name has to go through review together with the two products. The draft holds version 1.0, Monthly and Yearly, but not the group.</li>
+<li>The API exposes no id for the group version (tried the group id, the localization id and every related endpoint; all 404), so this is a browser step: App Store Connect → OurMynd → the <b>1.0</b> version page → in the review submission box (the one listing version 1.0, Monthly and Yearly) press <b>Add Items</b> or the <b>+</b> → tick <b>OurMynd Premium</b> (subscription group) → Done. If the draft offers no such item, open <b>Subscriptions</b> → group <b>OurMynd Premium</b> → the localization “OurMynd Premium” shows Prepare for Submission → <b>Add for Review</b>.</li>
+<li>Done when the draft lists <b>four</b> items. Tell me and I submit at once; do not press Submit yourself, so the final gates run first.</li>
 </ol>
 
 <h2>3 · Privacy policy on ourmynd.com, done</h2>
@@ -65,5 +66,5 @@
 <li>Gate: draft <code>3f161e25</code> holds version 1.0 and the two subscriptions (done); Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). </li>
 <li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
 </ol>
-<div class="box"><b>All six items are done or ready.</b> Nothing stands between build 28 and Submit. The word “submit” runs the final gates and submits draft <code>3f161e25</code>. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
+<div class="box"><b>One browser step left:</b> add the subscription group to the draft (item 2). Everything else is done and all gates passed. Say “added” and I submit draft <code>3f161e25</code> and confirm WAITING_FOR_REVIEW. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
 </body></html>
