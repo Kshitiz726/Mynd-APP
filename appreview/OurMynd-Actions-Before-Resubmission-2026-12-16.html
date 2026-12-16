@@ -17,12 +17,12 @@
   .box { border-left: 4px solid #c62828; background: #fff6f6; padding: 2px 6px; margin: 3px 0; font-size: 7.8pt; }
 </style></head><body>
 <h1>Actions before resubmission</h1>
-<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 17:30 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
+<p class="lead">OurMynd 1.0, build 28 (VALID, attached to version 1.0, with Internal Testers) · Apple ID 6802791162 · checked live 16 Dec 2026 17:45 UTC · Checklist rev 5: 78 PASS, 2 ACTION, 5 NOTE, 48 N/A. Only the items below stand between the app and Submit.</p>
 
 <table><thead><tr><th>#</th><th>Action</th><th>Guideline</th><th>Owner</th><th>Status</th></tr></thead><tbody>
 <tr><td>1</td><td>App Privacy labels: eight types, all “tracking: No”, Purchase&nbsp;History added, published. Reported done by you 16 Dec 17:30 UTC; the API cannot confirm it, a screenshot can</td><td>5.1.2(i), the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st DONE">DONE</td></tr>
-<tr><td>2</td><td>Both subscriptions in the draft submission (a draft now exists with two items; version 1.0 is not in it yet)</td><td>Submission mechanics</td><td>Account Holder / Admin</td><td class="st USER">CONFIRM</td></tr>
-<tr><td>3</td><td>Redeploy ourmynd.com from the 16 Dec privacy policy (live page is still the 23 Nov text)</td><td>5.1.1(i) accuracy</td><td>Developer (Vercel)</td><td class="st OPEN">OPEN</td></tr>
+<tr><td>2</td><td>Draft submission complete: version 1.0 (build 28) added by API at 17:45 UTC; three items, unsubmitted</td><td>Submission mechanics</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
+<tr><td>3</td><td>Redeploy ourmynd.com from the 16 Dec privacy policy. Live page is still the 23 Nov text; the site source and Vercel access are not in this repo, so this is yours</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st OPEN">OPEN</td></tr>
 <tr><td>4</td><td>Device check of the voice coach on build 28</td><td>4.7, 5.1.1 (no third-party sign-in)</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
 <tr><td>5</td><td>Push the local commits</td><td>Housekeeping</td><td>Developer, on your word</td><td class="st USER">WAITING</td></tr>
 <tr><td>6</td><td>Submit: gates, add version 1.0 to the draft, submit, confirm state</td><td>All</td><td>Engineering, after 1 to 4</td><td class="st DONE">READY</td></tr>
@@ -38,15 +38,15 @@
 
 <h2>2 · Subscriptions back in the draft</h2>
 <ol>
-<li>Checked 17:30 UTC: a draft submission exists (id <code>3f161e25</code>, READY_FOR_REVIEW, not submitted) holding <b>two items</b>. The API cannot name subscription items; both products still read READY_TO_SUBMIT, and <b>version 1.0 is not in the draft</b>. That matches “Monthly and Yearly added, version not yet added”.</li>
-<li>Confirm in App Store Connect that the two items are OurMynd Pro Monthly and Yearly. Leave the draft open: I add version 1.0 (build 28) to it at submit time. Do not press Submit yourself; the version is not in the draft yet.</li>
+<li>17:45 UTC: version 1.0 (build 28) added to draft <code>3f161e25</code> through the API (201). The draft now holds <b>three items</b>: version 1.0 READY_FOR_REVIEW plus the two items you added, which the API cannot name but which match Monthly and Yearly (both still READY_TO_SUBMIT until submission). Nothing was submitted; submittedDate is null.</li>
+<li>Glance at the draft in App Store Connect: it should list version 1.0, OurMynd Pro Monthly and OurMynd Pro Yearly. Do not press Submit yourself; item 3 must land first.</li>
 </ol>
 
 <h2>3 · Privacy policy on ourmynd.com</h2>
 <ol>
 <li>Checked 17:30 UTC: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all return 200, but the live privacy page is still dated <b>23 November 2026</b>: it mentions LiveKit once and Puter twice. Both are false for build 28 and a reviewer reads this page first.</li>
 <li>5.1.1(i) audit of the policy against the binary found three flows it never mentioned: the <b>profile picture</b> (uploaded to our server), the <b>phone calendar</b> (read on device, titles sent to Groq when you ask about your day) and the optional <b>Gmail connection</b> (app password in the keychain, inbox read on device, sent to Groq for that reply, mail sent as you). <code>appreview/privacy.html</code> now dated <b>16 December 2026</b> adds all three to sections 2, 3, 4, 6 and 8, plus a “What we do not collect” statement: no location, no cross-app tracking, no ad identifier, no analytics or crash SDK.</li>
-<li>Deploy that file to the Vercel project as <code>/privacy</code>. Terms and Support are unchanged. Done when the live page says “Last updated: 16 December 2026” and contains “Gmail” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
+<li>Deploy that file to the Vercel project as <code>/privacy</code>. The privacy and terms pages are not built from this repo (<code>website/</code> has no privacy.html) and this machine holds no Vercel login, so the deploy is yours: replace the page in the site project, redeploy, and purge the cache if the old text persists. Terms and Support are unchanged. Done when the live page says “Last updated: 16 December 2026” and contains “Gmail” and no “LiveKit” or “Puter”. I check this as part of the submit gate.</li>
 </ol>
 
 <h2>4 · Voice coach on a phone (build 28)</h2>
@@ -61,8 +61,8 @@
 <h2>6 · Submit sequence, run on the word “submit”</h2>
 <ol>
 <li>Gate: <code>/privacy</code>, <code>/terms</code>, <code>/support</code> all 200, and the privacy page carries the 16 December text.</li>
-<li>Gate: draft <code>3f161e25</code> holds the two subscriptions; Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). Then I add version 1.0 to the draft.</li>
+<li>Gate: draft <code>3f161e25</code> holds version 1.0 and the two subscriptions (done); Notes for Review is the build-28 text (3,983 chars, confirmed today); review video attached (confirmed today). </li>
 <li>Submit, then confirm version and both products read <code>WAITING_FOR_REVIEW</code>. Report the submission id and time. Not “done” before that.</li>
 </ol>
-<div class="box"><b>Order:</b> 3 → confirm 2 → 4 → “submit”. Item 3 is now the one that would be rejected on sight if skipped; item 1 is done. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
+<div class="box"><b>Order:</b> 3 → 4 → “submit”. Item 3 is the only thing left that a reviewer would reject on sight; items 1 and 2 are done. Noted, not blocking: the unused <code>geocoding</code> package is still compiled into build 28 (no location permission, no location manager); it comes out in the next build.</div>
 </body></html>
