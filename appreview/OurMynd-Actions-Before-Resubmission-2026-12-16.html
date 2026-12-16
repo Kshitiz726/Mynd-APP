@@ -23,7 +23,7 @@
 <tr><td>1</td><td>App Privacy labels: eight types, all “tracking: No”, Purchase&nbsp;History added, published. Reported done by you 16 Dec 17:30 UTC; the API cannot confirm it, a screenshot can</td><td>5.1.2(i), the 10 Dec rejection</td><td>Account Holder / Admin</td><td class="st DONE">DONE</td></tr>
 <tr><td>2</td><td>Draft submission complete: version 1.0 (build 28) added by API at 17:45 UTC; three items, unsubmitted</td><td>Submission mechanics</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>3</td><td>ourmynd.com/privacy serves the 16 Dec policy: verified live at 18:00 UTC, 200, “Gmail” present, no “LiveKit” or “Puter”</td><td>5.1.1(i) accuracy</td><td>You (Vercel)</td><td class="st DONE">DONE</td></tr>
-<tr><td>4</td><td>Device check of the voice coach on build 28</td><td>4.7, 5.1.1 (no third-party sign-in)</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
+<tr><td>4</td><td>Voice coach on build 28: no third-party sign-in anywhere (audited); a phone check that the reply is spoken is the last confirmation</td><td>4.7, 5.1.1</td><td>One tester</td><td class="st USER">VERIFY</td></tr>
 <tr><td>5</td><td>Branch pushed to GitHub on your word, 16 Dec 17:52 UTC; remote matches local</td><td>Housekeeping</td><td>Engineering</td><td class="st DONE">DONE</td></tr>
 <tr><td>6</td><td>Submit: final gates, submit the three-item draft, confirm state</td><td>All</td><td>Engineering, after item 4</td><td class="st DONE">READY</td></tr>
 </tbody></table>
@@ -51,8 +51,9 @@
 
 <h2>4 · Voice coach on a phone (build 28)</h2>
 <ol>
-<li>Build 28 speaks replies with iOS on device instead of Puter, whose text-to-speech opened a sign-in window for unauthenticated users. Widget tests cannot prove audio.</li>
-<li>A tester opens Chat → voice coach → taps to talk → says anything → the reply is read aloud, with <b>no</b> “Sign in to Puter” or any other prompt. Report yes or no.</li>
+<li>How the voice coach works in build 28: the mic is recorded by the app’s own local page, the clip goes to our server and on to Groq for transcription (the same provider the typed coach already has consent for), the reply comes back through the same route, and iOS speaks it with the device synthesizer. No third-party SDK is loaded and no account of any kind is asked for. The old Puter text-to-speech, which opened a sign-in window, is gone from the binary (0 references) and, as of commit <code>8e9f820</code> on 16 Dec, from the source as well.</li>
+<li>Sign-in audit, 16 Dec: the only third-party logins are Continue with Google and Continue with Apple on the login screen, which 4.8 permits because Sign in with Apple sits beside Google. The optional Gmail connection uses a Google app password typed into the app and links out to Google in the external browser; it is not a sign-in. Nothing else authenticates against anyone.</li>
+<li>A tester opens Chat → voice coach → taps to talk → says anything → the reply is read aloud with no prompt of any kind. Report yes or no. Widget tests cannot prove sound, which is the only reason this row is still open.</li>
 </ol>
 
 <h2>5 · Push, done</h2>
